@@ -1,0 +1,1031 @@
+{
+  "seed": 42,
+  "pest_sample_per_class": 5,
+  "unknown_probe_per_condition": 3,
+  "disease": {
+    "model_labels": 38,
+    "model_crops": 14,
+    "evaluated_model_labels": 17,
+    "evaluated_crops": 9,
+    "exact_duplicate_photos_skipped": 24,
+    "mapped_photos": 291,
+    "top_one_correct": 198,
+    "top_three_correct": 269,
+    "macro_top_one": 0.6614221145818305,
+    "per_label": {
+      "Apple___Apple_scab": {
+        "cases": 35,
+        "correct": 31,
+        "top_three": 35,
+        "sourced_catalog_entry": true
+      },
+      "Apple___Black_rot": {
+        "cases": 12,
+        "correct": 4,
+        "top_three": 9,
+        "sourced_catalog_entry": false
+      },
+      "Apple___Cedar_apple_rust": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Apple___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Blueberry___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Cherry___Powdery_mildew": {
+        "cases": 6,
+        "correct": 3,
+        "top_three": 5,
+        "sourced_catalog_entry": false
+      },
+      "Cherry___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Corn___Cercospora_leaf_spot Gray_leaf_spot": {
+        "cases": 17,
+        "correct": 11,
+        "top_three": 17,
+        "sourced_catalog_entry": false
+      },
+      "Corn___Common_rust": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Corn___Northern_Leaf_Blight": {
+        "cases": 18,
+        "correct": 17,
+        "top_three": 18,
+        "sourced_catalog_entry": false
+      },
+      "Corn___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Grape___Black_rot": {
+        "cases": 18,
+        "correct": 14,
+        "top_three": 17,
+        "sourced_catalog_entry": false
+      },
+      "Grape___Esca_(Black_Measles)": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Grape___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Orange___Haunglongbing_(Citrus_greening)": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Peach___Bacterial_spot": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Peach___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Pepper,_bell___Bacterial_spot": {
+        "cases": 10,
+        "correct": 8,
+        "top_three": 9,
+        "sourced_catalog_entry": false
+      },
+      "Pepper,_bell___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Potato___Early_blight": {
+        "cases": 9,
+        "correct": 7,
+        "top_three": 9,
+        "sourced_catalog_entry": false
+      },
+      "Potato___Late_blight": {
+        "cases": 18,
+        "correct": 11,
+        "top_three": 17,
+        "sourced_catalog_entry": false
+      },
+      "Potato___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Raspberry___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Soybean___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Squash___Powdery_mildew": {
+        "cases": 34,
+        "correct": 30,
+        "top_three": 31,
+        "sourced_catalog_entry": false
+      },
+      "Strawberry___Leaf_scorch": {
+        "cases": 3,
+        "correct": 2,
+        "top_three": 3,
+        "sourced_catalog_entry": false
+      },
+      "Strawberry___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Bacterial_spot": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Early_blight": {
+        "cases": 33,
+        "correct": 12,
+        "top_three": 29,
+        "sourced_catalog_entry": true
+      },
+      "Tomato___Late_blight": {
+        "cases": 19,
+        "correct": 14,
+        "top_three": 17,
+        "sourced_catalog_entry": true
+      },
+      "Tomato___Leaf_Mold": {
+        "cases": 18,
+        "correct": 15,
+        "top_three": 16,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Septoria_leaf_spot": {
+        "cases": 18,
+        "correct": 7,
+        "top_three": 15,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Spider_mites Two-spotted_spider_mite": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Target_Spot": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+        "cases": 14,
+        "correct": 6,
+        "top_three": 13,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___Tomato_mosaic_virus": {
+        "cases": 9,
+        "correct": 6,
+        "top_three": 9,
+        "sourced_catalog_entry": false
+      },
+      "Tomato___healthy": {
+        "cases": 0,
+        "correct": 0,
+        "top_three": 0,
+        "sourced_catalog_entry": false
+      }
+    },
+    "per_crop": {
+      "apple": {
+        "cases": 47,
+        "correct": 35,
+        "top_three": 44
+      },
+      "bell pepper": {
+        "cases": 10,
+        "correct": 8,
+        "top_three": 9
+      },
+      "cherry": {
+        "cases": 6,
+        "correct": 3,
+        "top_three": 5
+      },
+      "corn": {
+        "cases": 35,
+        "correct": 28,
+        "top_three": 35
+      },
+      "grape": {
+        "cases": 18,
+        "correct": 14,
+        "top_three": 17
+      },
+      "potato": {
+        "cases": 27,
+        "correct": 18,
+        "top_three": 26
+      },
+      "squash": {
+        "cases": 34,
+        "correct": 30,
+        "top_three": 31
+      },
+      "strawberry": {
+        "cases": 3,
+        "correct": 2,
+        "top_three": 3
+      },
+      "tomato": {
+        "cases": 111,
+        "correct": 60,
+        "top_three": 99
+      }
+    },
+    "top_confusions": [
+      {
+        "expected": "Tomato___Early_blight",
+        "predicted": "Potato___Early_blight",
+        "count": 11
+      },
+      {
+        "expected": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+        "predicted": "Corn___Northern_Leaf_Blight",
+        "count": 6
+      },
+      {
+        "expected": "Potato___Late_blight",
+        "predicted": "Potato___Early_blight",
+        "count": 6
+      },
+      {
+        "expected": "Tomato___Septoria_leaf_spot",
+        "predicted": "Potato___Early_blight",
+        "count": 6
+      },
+      {
+        "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Tomato___Tomato_mosaic_virus",
+        "count": 6
+      },
+      {
+        "expected": "Apple___Black_rot",
+        "predicted": "Apple___Apple_scab",
+        "count": 5
+      },
+      {
+        "expected": "Tomato___Early_blight",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 4
+      },
+      {
+        "expected": "Tomato___Early_blight",
+        "predicted": "Pepper,_bell___Bacterial_spot",
+        "count": 3
+      },
+      {
+        "expected": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Early_blight",
+        "count": 3
+      },
+      {
+        "expected": "Apple___Black_rot",
+        "predicted": "Tomato___Late_blight",
+        "count": 2
+      },
+      {
+        "expected": "Apple___Apple_scab",
+        "predicted": "Apple___Black_rot",
+        "count": 2
+      },
+      {
+        "expected": "Grape___Black_rot",
+        "predicted": "Apple___Apple_scab",
+        "count": 2
+      },
+      {
+        "expected": "Potato___Early_blight",
+        "predicted": "Tomato___Early_blight",
+        "count": 2
+      },
+      {
+        "expected": "Squash___Powdery_mildew",
+        "predicted": "Corn___Northern_Leaf_Blight",
+        "count": 2
+      },
+      {
+        "expected": "Tomato___Tomato_mosaic_virus",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 2
+      },
+      {
+        "expected": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Potato___Early_blight",
+        "count": 2
+      },
+      {
+        "expected": "Apple___Black_rot",
+        "predicted": "Tomato___Early_blight",
+        "count": 1
+      },
+      {
+        "expected": "Apple___Apple_scab",
+        "predicted": "Potato___Early_blight",
+        "count": 1
+      },
+      {
+        "expected": "Apple___Apple_scab",
+        "predicted": "Pepper,_bell___Bacterial_spot",
+        "count": 1
+      },
+      {
+        "expected": "Pepper,_bell___Bacterial_spot",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+      }
+    ],
+    "unsupported_field_conditions": {
+      "apple | mosaic virus": 13,
+      "apple | rust": 22,
+      "banana | anthracnose": 9,
+      "banana | black leaf streak": 25,
+      "banana | bunchy top": 13,
+      "banana | cigar end rot": 9,
+      "banana | cordana leaf spot": 8,
+      "banana | panama disease": 10,
+      "basil | downy mildew": 10,
+      "bean | halo blight": 6,
+      "bean | mosaic virus": 10,
+      "bean | rust": 14,
+      "bell pepper | blossom end rot": 16,
+      "bell pepper | frogeye leaf spot": 5,
+      "bell pepper | powdery mildew": 4,
+      "blueberry | anthracnose": 4,
+      "blueberry | botrytis blight": 3,
+      "blueberry | mummy berry": 5,
+      "blueberry | rust": 9,
+      "blueberry | scorch": 6,
+      "broccoli | alternaria leaf spot": 11,
+      "broccoli | downy mildew": 3,
+      "broccoli | ring spot": 3,
+      "cabbage | alternaria leaf spot": 9,
+      "cabbage | black rot": 19,
+      "cabbage | downy mildew": 10,
+      "carrot | alternaria leaf blight": 7,
+      "carrot | cavity spot": 9,
+      "carrot | cercospora leaf blight": 4,
+      "cauliflower | alternaria leaf spot": 4,
+      "cauliflower | bacterial soft rot": 4,
+      "celery | anthracnose": 3,
+      "celery | early blight": 5,
+      "cherry | leaf spot": 12,
+      "citrus | canker": 65,
+      "citrus | greening disease": 18,
+      "coffee | berry blotch": 15,
+      "coffee | brown eye spot": 4,
+      "coffee | leaf rust": 21,
+      "corn | rust": 23,
+      "corn | smut": 26,
+      "cucumber | angular leaf spot": 30,
+      "cucumber | bacterial wilt": 19,
+      "cucumber | powdery mildew": 29,
+      "eggplant | cercospora leaf spot": 6,
+      "eggplant | phomopsis fruit rot": 7,
+      "eggplant | phytophthora blight": 7,
+      "garlic | leaf blight": 13,
+      "garlic | rust": 18,
+      "ginger | leaf spot": 5,
+      "ginger | sheath blight": 13,
+      "grape | downy mildew": 42,
+      "grape | grapevine leafroll disease": 5,
+      "grape | leaf spot": 11,
+      "lettuce | downy mildew": 13,
+      "lettuce | mosaic virus": 6,
+      "maple | tar spot": 11,
+      "peach | anthracnose": 2,
+      "peach | brown rot": 19,
+      "peach | leaf curl": 27,
+      "peach | rust": 1,
+      "peach | scab": 11,
+      "plum | bacterial spot": 3,
+      "plum | brown rot": 9,
+      "plum | pocket disease": 4,
+      "plum | pox virus": 5,
+      "plum | rust": 4,
+      "raspberry | fire blight": 4,
+      "raspberry | gray mold": 2,
+      "raspberry | leaf spot": 1,
+      "raspberry | yellow rust": 5,
+      "rice | blast": 11,
+      "rice | sheath blight": 10,
+      "soybean | bacterial blight": 14,
+      "soybean | brown spot": 10,
+      "soybean | downy mildew": 14,
+      "soybean | frog eye leaf spot": 29,
+      "soybean | mosaic": 17,
+      "soybean | rust": 14,
+      "strawberry | anthracnose": 7,
+      "tobacco | blue mold": 6,
+      "tobacco | brown spot": 11,
+      "tobacco | frogeye leaf spot": 4,
+      "tobacco | mosaic virus": 5,
+      "tomato | bacterial leaf spot": 17,
+      "wheat | bacterial leaf streak black chaff": 19,
+      "wheat | head scab": 44,
+      "wheat | leaf rust": 15,
+      "wheat | loose smut": 25,
+      "wheat | powdery mildew": 35,
+      "wheat | septoria blotch": 28,
+      "wheat | stem rust": 22,
+      "wheat | stripe rust": 43,
+      "zucchini | bacterial wilt": 12,
+      "zucchini | downy mildew": 5,
+      "zucchini | powdery mildew": 27,
+      "zucchini | yellow mosaic virus": 11
+    },
+    "unsupported_photos_probed": 268,
+    "unsupported_photos_with_top_score_at_least_0_90": 53,
+    "incorrect_known_photos_with_top_score_at_least_0_90": 15
+  },
+  "pest": {
+    "scope": "Image-level class presence, one occurrence per class and image. No box metric.",
+    "official_test_images_with_annotations": 3798,
+    "official_test_images_without_annotations": 0,
+    "annotated_classes_in_official_test": 96,
+    "sample_images": 462,
+    "sample_expected_occurrences": 463,
+    "sample_predicted_occurrences": 515,
+    "sample_matched_occurrences": 261,
+    "per_class_id": {
+      "0": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 4
+      },
+      "1": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 2
+      },
+      "2": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 2
+      },
+      "3": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 3
+      },
+      "4": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 2
+      },
+      "5": {
+        "expected": 5,
+        "predicted": 11,
+        "matched": 4
+      },
+      "6": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 4
+      },
+      "7": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 2
+      },
+      "8": {
+        "expected": 5,
+        "predicted": 9,
+        "matched": 2
+      },
+      "9": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 1
+      },
+      "10": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 1
+      },
+      "11": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 2
+      },
+      "12": {
+        "expected": 4,
+        "predicted": 1,
+        "matched": 0
+      },
+      "13": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 1
+      },
+      "14": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "15": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "16": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 3
+      },
+      "17": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 1
+      },
+      "18": {
+        "expected": 5,
+        "predicted": 15,
+        "matched": 4
+      },
+      "19": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 0
+      },
+      "20": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 3
+      },
+      "21": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 3
+      },
+      "22": {
+        "expected": 5,
+        "predicted": 11,
+        "matched": 4
+      },
+      "23": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 0
+      },
+      "24": {
+        "expected": 6,
+        "predicted": 23,
+        "matched": 6
+      },
+      "25": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "26": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 4
+      },
+      "27": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 1
+      },
+      "28": {
+        "expected": 5,
+        "predicted": 0,
+        "matched": 0
+      },
+      "29": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 2
+      },
+      "30": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 3
+      },
+      "31": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 5
+      },
+      "32": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 3
+      },
+      "33": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 5
+      },
+      "34": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "35": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 0
+      },
+      "36": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 2
+      },
+      "37": {
+        "expected": 5,
+        "predicted": 9,
+        "matched": 5
+      },
+      "38": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 0
+      },
+      "39": {
+        "expected": 5,
+        "predicted": 11,
+        "matched": 3
+      },
+      "40": {
+        "expected": 5,
+        "predicted": 11,
+        "matched": 4
+      },
+      "41": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 2
+      },
+      "42": {
+        "expected": 5,
+        "predicted": 10,
+        "matched": 2
+      },
+      "43": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 3
+      },
+      "44": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 1
+      },
+      "45": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 1
+      },
+      "46": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 3
+      },
+      "47": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 4
+      },
+      "48": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 2
+      },
+      "49": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 0
+      },
+      "50": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 0
+      },
+      "51": {
+        "expected": 5,
+        "predicted": 13,
+        "matched": 4
+      },
+      "52": {
+        "expected": 1,
+        "predicted": 0,
+        "matched": 0
+      },
+      "53": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 2
+      },
+      "54": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 1
+      },
+      "55": {
+        "expected": 4,
+        "predicted": 3,
+        "matched": 3
+      },
+      "56": {
+        "expected": 5,
+        "predicted": 0,
+        "matched": 0
+      },
+      "57": {
+        "expected": 5,
+        "predicted": 1,
+        "matched": 1
+      },
+      "58": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 1
+      },
+      "59": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "60": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "61": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "62": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "63": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "64": {
+        "expected": 5,
+        "predicted": 9,
+        "matched": 5
+      },
+      "65": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 4
+      },
+      "66": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "67": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "68": {
+        "expected": 5,
+        "predicted": 8,
+        "matched": 5
+      },
+      "69": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 4
+      },
+      "70": {
+        "expected": 5,
+        "predicted": 15,
+        "matched": 5
+      },
+      "71": {
+        "expected": 5,
+        "predicted": 12,
+        "matched": 5
+      },
+      "72": {
+        "expected": 2,
+        "predicted": 1,
+        "matched": 1
+      },
+      "73": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 2
+      },
+      "74": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 2
+      },
+      "75": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "76": {
+        "expected": 5,
+        "predicted": 8,
+        "matched": 4
+      },
+      "77": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "78": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "79": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "80": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0
+      },
+      "81": {
+        "expected": 5,
+        "predicted": 1,
+        "matched": 1
+      },
+      "82": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 5
+      },
+      "83": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 3
+      },
+      "84": {
+        "expected": 5,
+        "predicted": 8,
+        "matched": 5
+      },
+      "85": {
+        "expected": 5,
+        "predicted": 1,
+        "matched": 0
+      },
+      "86": {
+        "expected": 5,
+        "predicted": 7,
+        "matched": 2
+      },
+      "87": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 4
+      },
+      "88": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 4
+      },
+      "89": {
+        "expected": 3,
+        "predicted": 2,
+        "matched": 1
+      },
+      "90": {
+        "expected": 4,
+        "predicted": 3,
+        "matched": 3
+      },
+      "91": {
+        "expected": 1,
+        "predicted": 0,
+        "matched": 0
+      },
+      "92": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 2
+      },
+      "93": {
+        "expected": 5,
+        "predicted": 1,
+        "matched": 1
+      },
+      "94": {
+        "expected": 5,
+        "predicted": 4,
+        "matched": 4
+      },
+      "95": {
+        "expected": 5,
+        "predicted": 5,
+        "matched": 4
+      },
+      "96": {
+        "expected": 5,
+        "predicted": 6,
+        "matched": 5
+      },
+      "97": {
+        "expected": 5,
+        "predicted": 2,
+        "matched": 1
+      },
+      "98": {
+        "expected": 3,
+        "predicted": 0,
+        "matched": 0
+      },
+      "99": {
+        "expected": 5,
+        "predicted": 1,
+        "matched": 1
+      },
+      "100": {
+        "expected": 5,
+        "predicted": 3,
+        "matched": 2
+      },
+      "101": {
+        "expected": 5,
+        "predicted": 20,
+        "matched": 5
+      }
+    },
+    "observed_detection_fields": [
+      "box_xyxy",
+      "class_id",
+      "confidence",
+      "label"
+    ]
+  },
+  "sourced_advisory_catalog_entries": [
+    "Apple___Apple_scab",
+    "Rice___Yellow_stem_borer",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight"
+  ]
+}

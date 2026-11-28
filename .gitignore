@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+models/*.pth
+models/*.pt
+dataset/*
+!dataset/README.md
+
+# AgriVision local artifacts
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.before*
+datasets/
+runs/
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.pte
+*.safetensors
+
+# Local backup files
+*.bak
+*.pre_*

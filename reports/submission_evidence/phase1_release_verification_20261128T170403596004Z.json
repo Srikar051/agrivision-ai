@@ -1,0 +1,36 @@
+{
+  "architecture_reported_by_linux": "x86_64",
+  "network": {
+    "separate_namespace": true,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "git": {
+    "commit": null,
+    "tracked_tree_clean": false
+  },
+  "timing_scope": "Single TestClient request wall times including application overhead.",
+  "disease": {
+    "class": "Apple___Apple_scab",
+    "crop_hint": "apple",
+    "unreviewed_advice_withheld": true,
+    "reviewed_advice_returned": true,
+    "photo_sha256": "8b542e6eb8741948458d180621b0066dbd3aed198ac1c2b6df29798319f369aa"
+  },
+  "pest": {
+    "class": "Rice___Yellow_stem_borer",
+    "language": "or",
+    "source_scope": "national",
+    "advisory_runtime": "ExecuTorch",
+    "selected_action": "inspect_rice_stems",
+    "photo_sha256": "762b8d2684d8310f79130b09f4eaaa032280f256a1bcafb6717cab1e2a7679be"
+  },
+  "request_wall_ms": {
+    "unreviewed_disease": 442.9,
+    "reviewed_disease": 252.5,
+    "pest_detection": 253.9,
+    "llama_followup": 38603.9
+  }
+}

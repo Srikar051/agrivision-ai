@@ -1,0 +1,354 @@
+{
+  "scope": "Counterfactual using the true host recorded in PlantSeg metadata. Uses the same image-only scores. No training or application changes.",
+  "overall": {
+    "cases": 291,
+    "unrestricted_correct": 198,
+    "crop_conditioned_correct": 238,
+    "cross_crop_errors": 53,
+    "errors_recovered": 40,
+    "errors_within_crop": 40
+  },
+  "per_label": {
+    "Apple___Apple_scab": {
+      "cases": 35,
+      "unrestricted_correct": 31,
+      "crop_conditioned_correct": 33,
+      "cross_crop_errors": 2,
+      "errors_recovered": 2,
+      "errors_within_crop": 2
+    },
+    "Apple___Black_rot": {
+      "cases": 12,
+      "unrestricted_correct": 4,
+      "crop_conditioned_correct": 5,
+      "cross_crop_errors": 3,
+      "errors_recovered": 1,
+      "errors_within_crop": 5
+    },
+    "Apple___Cedar_apple_rust": {},
+    "Apple___healthy": {},
+    "Blueberry___healthy": {},
+    "Cherry___Powdery_mildew": {
+      "cases": 6,
+      "unrestricted_correct": 3,
+      "crop_conditioned_correct": 5,
+      "cross_crop_errors": 3,
+      "errors_recovered": 2,
+      "errors_within_crop": 0
+    },
+    "Cherry___healthy": {},
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot": {
+      "cases": 17,
+      "unrestricted_correct": 11,
+      "crop_conditioned_correct": 11,
+      "cross_crop_errors": 0,
+      "errors_recovered": 0,
+      "errors_within_crop": 6
+    },
+    "Corn___Common_rust": {},
+    "Corn___Northern_Leaf_Blight": {
+      "cases": 18,
+      "unrestricted_correct": 17,
+      "crop_conditioned_correct": 17,
+      "cross_crop_errors": 0,
+      "errors_recovered": 0,
+      "errors_within_crop": 1
+    },
+    "Corn___healthy": {},
+    "Grape___Black_rot": {
+      "cases": 18,
+      "unrestricted_correct": 14,
+      "crop_conditioned_correct": 17,
+      "cross_crop_errors": 4,
+      "errors_recovered": 3,
+      "errors_within_crop": 0
+    },
+    "Grape___Esca_(Black_Measles)": {},
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {},
+    "Grape___healthy": {},
+    "Orange___Haunglongbing_(Citrus_greening)": {},
+    "Peach___Bacterial_spot": {},
+    "Peach___healthy": {},
+    "Pepper,_bell___Bacterial_spot": {
+      "cases": 10,
+      "unrestricted_correct": 8,
+      "crop_conditioned_correct": 10,
+      "cross_crop_errors": 2,
+      "errors_recovered": 2,
+      "errors_within_crop": 0
+    },
+    "Pepper,_bell___healthy": {},
+    "Potato___Early_blight": {
+      "cases": 9,
+      "unrestricted_correct": 7,
+      "crop_conditioned_correct": 9,
+      "cross_crop_errors": 2,
+      "errors_recovered": 2,
+      "errors_within_crop": 0
+    },
+    "Potato___Late_blight": {
+      "cases": 18,
+      "unrestricted_correct": 11,
+      "crop_conditioned_correct": 12,
+      "cross_crop_errors": 1,
+      "errors_recovered": 1,
+      "errors_within_crop": 6
+    },
+    "Potato___healthy": {},
+    "Raspberry___healthy": {},
+    "Soybean___healthy": {},
+    "Squash___Powdery_mildew": {
+      "cases": 34,
+      "unrestricted_correct": 30,
+      "crop_conditioned_correct": 34,
+      "cross_crop_errors": 4,
+      "errors_recovered": 4,
+      "errors_within_crop": 0
+    },
+    "Strawberry___Leaf_scorch": {
+      "cases": 3,
+      "unrestricted_correct": 2,
+      "crop_conditioned_correct": 3,
+      "cross_crop_errors": 1,
+      "errors_recovered": 1,
+      "errors_within_crop": 0
+    },
+    "Strawberry___healthy": {},
+    "Tomato___Bacterial_spot": {},
+    "Tomato___Early_blight": {
+      "cases": 33,
+      "unrestricted_correct": 12,
+      "crop_conditioned_correct": 25,
+      "cross_crop_errors": 16,
+      "errors_recovered": 13,
+      "errors_within_crop": 5
+    },
+    "Tomato___Late_blight": {
+      "cases": 19,
+      "unrestricted_correct": 14,
+      "crop_conditioned_correct": 16,
+      "cross_crop_errors": 3,
+      "errors_recovered": 2,
+      "errors_within_crop": 2
+    },
+    "Tomato___Leaf_Mold": {
+      "cases": 18,
+      "unrestricted_correct": 15,
+      "crop_conditioned_correct": 16,
+      "cross_crop_errors": 2,
+      "errors_recovered": 1,
+      "errors_within_crop": 1
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "cases": 18,
+      "unrestricted_correct": 7,
+      "crop_conditioned_correct": 12,
+      "cross_crop_errors": 8,
+      "errors_recovered": 5,
+      "errors_within_crop": 3
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {},
+    "Tomato___Target_Spot": {},
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "cases": 14,
+      "unrestricted_correct": 6,
+      "crop_conditioned_correct": 7,
+      "cross_crop_errors": 2,
+      "errors_recovered": 1,
+      "errors_within_crop": 6
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "cases": 9,
+      "unrestricted_correct": 6,
+      "crop_conditioned_correct": 6,
+      "cross_crop_errors": 0,
+      "errors_recovered": 0,
+      "errors_within_crop": 3
+    },
+    "Tomato___healthy": {}
+  },
+  "per_crop": {
+    "apple": {
+      "cases": 47,
+      "unrestricted_correct": 35,
+      "crop_conditioned_correct": 38,
+      "cross_crop_errors": 5,
+      "errors_recovered": 3,
+      "errors_within_crop": 7
+    },
+    "bell pepper": {
+      "cases": 10,
+      "unrestricted_correct": 8,
+      "crop_conditioned_correct": 10,
+      "cross_crop_errors": 2,
+      "errors_recovered": 2,
+      "errors_within_crop": 0
+    },
+    "cherry": {
+      "cases": 6,
+      "unrestricted_correct": 3,
+      "crop_conditioned_correct": 5,
+      "cross_crop_errors": 3,
+      "errors_recovered": 2,
+      "errors_within_crop": 0
+    },
+    "corn": {
+      "cases": 35,
+      "unrestricted_correct": 28,
+      "crop_conditioned_correct": 28,
+      "cross_crop_errors": 0,
+      "errors_recovered": 0,
+      "errors_within_crop": 7
+    },
+    "grape": {
+      "cases": 18,
+      "unrestricted_correct": 14,
+      "crop_conditioned_correct": 17,
+      "cross_crop_errors": 4,
+      "errors_recovered": 3,
+      "errors_within_crop": 0
+    },
+    "potato": {
+      "cases": 27,
+      "unrestricted_correct": 18,
+      "crop_conditioned_correct": 21,
+      "cross_crop_errors": 3,
+      "errors_recovered": 3,
+      "errors_within_crop": 6
+    },
+    "squash": {
+      "cases": 34,
+      "unrestricted_correct": 30,
+      "crop_conditioned_correct": 34,
+      "cross_crop_errors": 4,
+      "errors_recovered": 4,
+      "errors_within_crop": 0
+    },
+    "strawberry": {
+      "cases": 3,
+      "unrestricted_correct": 2,
+      "crop_conditioned_correct": 3,
+      "cross_crop_errors": 1,
+      "errors_recovered": 1,
+      "errors_within_crop": 0
+    },
+    "tomato": {
+      "cases": 111,
+      "unrestricted_correct": 60,
+      "crop_conditioned_correct": 82,
+      "cross_crop_errors": 31,
+      "errors_recovered": 22,
+      "errors_within_crop": 20
+    }
+  },
+  "cross_crop_confusions": [
+    {
+      "expected_crop": "tomato",
+      "predicted_crop": "potato",
+      "cases": 22
+    },
+    {
+      "expected_crop": "tomato",
+      "predicted_crop": "bell pepper",
+      "cases": 5
+    },
+    {
+      "expected_crop": "apple",
+      "predicted_crop": "tomato",
+      "cases": 3
+    },
+    {
+      "expected_crop": "potato",
+      "predicted_crop": "tomato",
+      "cases": 3
+    },
+    {
+      "expected_crop": "bell pepper",
+      "predicted_crop": "tomato",
+      "cases": 2
+    },
+    {
+      "expected_crop": "grape",
+      "predicted_crop": "apple",
+      "cases": 2
+    },
+    {
+      "expected_crop": "squash",
+      "predicted_crop": "corn",
+      "cases": 2
+    },
+    {
+      "expected_crop": "tomato",
+      "predicted_crop": "apple",
+      "cases": 2
+    },
+    {
+      "expected_crop": "tomato",
+      "predicted_crop": "corn",
+      "cases": 2
+    },
+    {
+      "expected_crop": "apple",
+      "predicted_crop": "potato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "apple",
+      "predicted_crop": "bell pepper",
+      "cases": 1
+    },
+    {
+      "expected_crop": "cherry",
+      "predicted_crop": "potato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "cherry",
+      "predicted_crop": "tomato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "cherry",
+      "predicted_crop": "apple",
+      "cases": 1
+    },
+    {
+      "expected_crop": "grape",
+      "predicted_crop": "strawberry",
+      "cases": 1
+    },
+    {
+      "expected_crop": "grape",
+      "predicted_crop": "potato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "squash",
+      "predicted_crop": "potato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "squash",
+      "predicted_crop": "tomato",
+      "cases": 1
+    },
+    {
+      "expected_crop": "strawberry",
+      "predicted_crop": "apple",
+      "cases": 1
+    }
+  ],
+  "unmapped_test_annotations_for_modeled_crops": {
+    "apple": 35,
+    "bell pepper": 25,
+    "blueberry": 27,
+    "cherry": 12,
+    "corn": 49,
+    "grape": 58,
+    "peach": 60,
+    "raspberry": 12,
+    "soybean": 98,
+    "strawberry": 7,
+    "tomato": 17
+  }
+}
