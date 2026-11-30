@@ -1,0 +1,4 @@
+source,candidate_id,candidate_category,candidate_path,comparison_id,comparison_category,comparison_path,hamming_distance
+plantwild_internal,53,banana black leaf streak,plantwild_v2/banana black leaf streak/banana_black_leaf_streak_Bing_0073.jpg,55,banana black leaf streak,plantwild_v2/banana black leaf streak/banana_black_leaf_streak_Bing_0003.jpg,0
+plantwild_internal,85,coffee brown eye spot,plantwild_v2/coffee brown eye spot/coffee_brown_eye_spot_Bing_0008.jpg,87,coffee brown eye spot,plantwild_v2/coffee brown eye spot/coffee_brown_eye_spot_Google_0011.jpg,0
+plantwild_internal,111,eggplant phomopsis fruit rot,plantwild_v2/eggplant phomopsis fruit rot/eggplant_phomopsis_fruit_rot_Google_0002.jpg,117,eggplant phomopsis fruit rot,plantwild_v2/eggplant phomopsis fruit rot/eggplant_phomopsis_fruit_rot_Bing_0004.jpg,0

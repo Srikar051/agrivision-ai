@@ -1,0 +1,82 @@
+{
+  "method": "SHA256 exact file content",
+  "comparisons": {
+    "original_train_vs_leafsafe_val": {
+      "shared_unique_hashes": 1074,
+      "matching_images_in_first": 1075,
+      "matching_images_in_second": 1074,
+      "examples": [
+        {
+          "first": "dataset\\train\\Tomato_Early_Blight\\22247648-1650-43d5-8a9b-e03f63cf2f1c___RS_Erly.B 7535.JPG",
+          "second": "dataset_leafsafe\\val\\Tomato_Early_Blight\\005238d2aa88dbe40909.jpg"
+        },
+        {
+          "first": "dataset\\train\\Potato_Early_Blight\\a41c6816-0755-4e55-b589-42b665a97a02___RS_Early.B 7064.JPG",
+          "second": "dataset_leafsafe\\val\\Potato_Early_Blight\\0087a38268f30654dd63.jpg"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\d2b2f190-12e4-467b-b64b-50b50d452a95___RS_Late.B 4913.JPG",
+          "second": "dataset_leafsafe\\val\\Tomato_Late_Blight\\009b25752976b15928fe.jpg"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Healthy\\cc69ca79-bef9-449b-892f-b1e76310aa60___RS_HL 9868.JPG",
+          "second": "dataset_leafsafe\\val\\Tomato_Healthy\\0122045dd5947796728e.jpg"
+        },
+        {
+          "first": "dataset\\train\\Potato_Early_Blight\\28f275f9-4dd9-479a-a005-ed442362840a___RS_Early.B 6790.JPG",
+          "second": "dataset_leafsafe\\val\\Potato_Early_Blight\\0138bc78d63f6b8920a5.jpg"
+        },
+        {
+          "first": "dataset\\train\\Potato_Late_Blight\\93d91b96-e024-477c-9b76-796e3f1614d4___RS_LB 3297.JPG",
+          "second": "dataset_leafsafe\\val\\Potato_Late_Blight\\015b73cccb5a58c670f7.jpg"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\e82e3fd9-cc3c-4196-9bef-178576b882de___RS_Late.B 6316.JPG",
+          "second": "dataset_leafsafe\\val\\Tomato_Late_Blight\\01c554d5812116dc4d6f.jpg"
+        },
+        {
+          "first": "dataset\\train\\Potato_Early_Blight\\b328c22c-c9c6-41fd-9bac-daf2f26143b1___RS_Early.B 6854.JPG",
+          "second": "dataset_leafsafe\\val\\Potato_Early_Blight\\01cec8f422a8495451a6.jpg"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Healthy\\236971d6-725b-4685-9336-550dd522d62a___RS_HL 0640.JPG",
+          "second": "dataset_leafsafe\\val\\Tomato_Healthy\\024cbe1f4b20340a397c.jpg"
+        },
+        {
+          "first": "dataset\\train\\Potato_Late_Blight\\67001c81-d182-4bc6-b9b8-f25ddb0a2db4___RS_LB 5231.JPG",
+          "second": "dataset_leafsafe\\val\\Potato_Late_Blight\\028b11098974c06a64f1.jpg"
+        }
+      ]
+    },
+    "leafsafe_train_vs_leafsafe_val": {
+      "shared_unique_hashes": 0,
+      "matching_images_in_first": 0,
+      "matching_images_in_second": 0,
+      "examples": []
+    },
+    "original_train_vs_original_val": {
+      "shared_unique_hashes": 4,
+      "matching_images_in_first": 4,
+      "matching_images_in_second": 4,
+      "examples": [
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\861d8b00-57a4-46b0-b51a-09d102dbe119___GHLB_PS Leaf 24 Day 13.jpg",
+          "second": "dataset\\val\\Tomato_Late_Blight\\d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS Leaf 24 Day 13.jpg"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\5688ea99-c949-41d0-bbab-9cbf0ffb8bcd___GHLB2 Leaf 8677.JPG",
+          "second": "dataset\\val\\Tomato_Late_Blight\\e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2 Leaf 8677.JPG"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\1a69b38b-c4eb-42c4-9584-bcb14fb8db0c___GHLB2 Leaf 9011.JPG",
+          "second": "dataset\\val\\Tomato_Late_Blight\\2c47b891-3c97-48f1-a2cc-5aa53d3a1148___GHLB2 Leaf 9011.JPG"
+        },
+        {
+          "first": "dataset\\train\\Tomato_Late_Blight\\98586693-fe1f-4ea0-8e27-4501b61cf09b___GHLB_PS Leaf 23.5 Day 13.jpg",
+          "second": "dataset\\val\\Tomato_Late_Blight\\c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS Leaf 23.5 Day 13.jpg"
+        }
+      ]
+    }
+  },
+  "limitations": "Exact hashes do not detect near duplicates or different photographs of the same leaf."
+}

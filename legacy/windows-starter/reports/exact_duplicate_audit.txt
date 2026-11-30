@@ -1,0 +1,26 @@
+AGRIVISION AI - EXACT DUPLICATE AUDIT
+============================================================
+Unique train hashes: 5310
+Unique validation hashes: 1332
+Matching hashes across splits: 4
+
+CROSS-SPLIT DUPLICATES:
+
+SHA256: 3a60a7b6f3a287981d21dca37f27e5480cc46d1144688d435e53db7a47b7006f
+TRAIN: dataset\train\Tomato_Late_Blight\861d8b00-57a4-46b0-b51a-09d102dbe119___GHLB_PS Leaf 24 Day 13.jpg
+VAL:   dataset\val\Tomato_Late_Blight\d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS Leaf 24 Day 13.jpg
+
+SHA256: 6e1610d4e0f6f84108af112322d11779254b2b2d41958449c64b0bf938628444
+TRAIN: dataset\train\Tomato_Late_Blight\5688ea99-c949-41d0-bbab-9cbf0ffb8bcd___GHLB2 Leaf 8677.JPG
+VAL:   dataset\val\Tomato_Late_Blight\e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2 Leaf 8677.JPG
+
+SHA256: 7ff8410db407008bb9aecf0cc5505f2b47ffd89e508413a30ea983b4bc169714
+TRAIN: dataset\train\Tomato_Late_Blight\1a69b38b-c4eb-42c4-9584-bcb14fb8db0c___GHLB2 Leaf 9011.JPG
+VAL:   dataset\val\Tomato_Late_Blight\2c47b891-3c97-48f1-a2cc-5aa53d3a1148___GHLB2 Leaf 9011.JPG
+
+SHA256: 90220c67ab2c3ed150e93f0c26691d463200e784c74152e62acedac8a4d2d525
+TRAIN: dataset\train\Tomato_Late_Blight\98586693-fe1f-4ea0-8e27-4501b61cf09b___GHLB_PS Leaf 23.5 Day 13.jpg
+VAL:   dataset\val\Tomato_Late_Blight\c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS Leaf 23.5 Day 13.jpg
+
+AUDIT INTERPRETATION:
+Exact duplicate content exists across train and validation.

@@ -1,0 +1,38 @@
+{
+  "dataset": "AgriVision AI leaf-aware dataset",
+  "seed": 42,
+  "validation_ratio_target": 0.2,
+  "source_occurrences": 6652,
+  "source_class_verified": 6652,
+  "metadata_assignment_counts": {
+    "source_occurrences": 6652,
+    "source_class_verified": 6652,
+    "metadata_single": 4670,
+    "metadata_class_matched": 400,
+    "fallback_missing": 1582
+  },
+  "single_metadata_class_mismatches": [],
+  "exact_duplicate_occurrences_removed": 14,
+  "unique_images_copied": 6638,
+  "train_images": 5310,
+  "validation_images": 1328,
+  "train_components": 2503,
+  "validation_components": 333,
+  "shared_components": 0,
+  "shared_exact_hashes": 0,
+  "class_counts": {
+    "train/Potato_Early_Blight": 800,
+    "train/Potato_Healthy": 124,
+    "train/Potato_Late_Blight": 800,
+    "train/Tomato_Early_Blight": 800,
+    "train/Tomato_Healthy": 1266,
+    "train/Tomato_Late_Blight": 1520,
+    "val/Potato_Early_Blight": 200,
+    "val/Potato_Healthy": 28,
+    "val/Potato_Late_Blight": 200,
+    "val/Tomato_Early_Blight": 200,
+    "val/Tomato_Healthy": 319,
+    "val/Tomato_Late_Blight": 381
+  },
+  "status": "PASS"
+}

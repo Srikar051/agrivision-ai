@@ -1,0 +1,118 @@
+{
+  "model_classes": [
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Late_Blight"
+  ],
+  "model_device": "cpu",
+  "supported_dataset": "dataset_leafsafe\\val",
+  "ood_dataset_report": "reports\\plantdoc_ood_predictions.csv",
+  "supported_total": 1328,
+  "supported_errors": [],
+  "supported_accuracy_percent": 93.75,
+  "supported_inference_seconds": 46.743,
+  "supported_per_class": {
+    "Potato_Early_Blight": {
+      "total": 200,
+      "correct": 190,
+      "accuracy_percent": 95.0,
+      "mean_top1_score": 0.9559
+    },
+    "Potato_Healthy": {
+      "total": 28,
+      "correct": 28,
+      "accuracy_percent": 100.0,
+      "mean_top1_score": 0.9227
+    },
+    "Potato_Late_Blight": {
+      "total": 200,
+      "correct": 189,
+      "accuracy_percent": 94.5,
+      "mean_top1_score": 0.9204
+    },
+    "Tomato_Early_Blight": {
+      "total": 200,
+      "correct": 188,
+      "accuracy_percent": 94.0,
+      "mean_top1_score": 0.9507
+    },
+    "Tomato_Healthy": {
+      "total": 319,
+      "correct": 312,
+      "accuracy_percent": 97.81,
+      "mean_top1_score": 0.9875
+    },
+    "Tomato_Late_Blight": {
+      "total": 381,
+      "correct": 338,
+      "accuracy_percent": 88.71,
+      "mean_top1_score": 0.7889
+    }
+  },
+  "threshold_comparison": [
+    {
+      "threshold": 0.4,
+      "supported_total": 1328,
+      "supported_accepted": 1323,
+      "supported_rejected": 5,
+      "supported_coverage_percent": 99.62,
+      "accuracy_among_accepted_supported_percent": 94.03,
+      "unsupported_total": 151,
+      "unsupported_accepted": 139,
+      "unsupported_rejected": 12,
+      "unsupported_false_accept_rate_percent": 92.05
+    },
+    {
+      "threshold": 0.5,
+      "supported_total": 1328,
+      "supported_accepted": 1300,
+      "supported_rejected": 28,
+      "supported_coverage_percent": 97.89,
+      "accuracy_among_accepted_supported_percent": 94.69,
+      "unsupported_total": 151,
+      "unsupported_accepted": 121,
+      "unsupported_rejected": 30,
+      "unsupported_false_accept_rate_percent": 80.13
+    },
+    {
+      "threshold": 0.6,
+      "supported_total": 1328,
+      "supported_accepted": 1260,
+      "supported_rejected": 68,
+      "supported_coverage_percent": 94.88,
+      "accuracy_among_accepted_supported_percent": 95.48,
+      "unsupported_total": 151,
+      "unsupported_accepted": 95,
+      "unsupported_rejected": 56,
+      "unsupported_false_accept_rate_percent": 62.91
+    },
+    {
+      "threshold": 0.7,
+      "supported_total": 1328,
+      "supported_accepted": 1189,
+      "supported_rejected": 139,
+      "supported_coverage_percent": 89.53,
+      "accuracy_among_accepted_supported_percent": 96.55,
+      "unsupported_total": 151,
+      "unsupported_accepted": 62,
+      "unsupported_rejected": 89,
+      "unsupported_false_accept_rate_percent": 41.06
+    },
+    {
+      "threshold": 0.8,
+      "supported_total": 1328,
+      "supported_accepted": 1077,
+      "supported_rejected": 251,
+      "supported_coverage_percent": 81.1,
+      "accuracy_among_accepted_supported_percent": 97.4,
+      "unsupported_total": 151,
+      "unsupported_accepted": 42,
+      "unsupported_rejected": 109,
+      "unsupported_false_accept_rate_percent": 27.81
+    }
+  ],
+  "interpretation": "Exploratory threshold analysis only. Softmax scores are not calibrated probabilities. The validation split and PlantDoc sample do not establish production OOD performance. Do not deploy a rejection threshold based on this experiment alone."
+}

@@ -1,0 +1,495 @@
+{
+  "experiment": "Class-specific kNN OOD thresholds",
+  "calibration_count": 663,
+  "heldout_supported_count": 665,
+  "plantdoc_ood_count": 151,
+  "minimum_class_calibration_samples": 20,
+  "fallback_policy": "Use class-specific percentile threshold when calibration predictions are at least 20; otherwise use the global calibration threshold.",
+  "threshold_results": [
+    {
+      "thresholds": {
+        "Potato_Early_Blight": 0.9590549468994141,
+        "Potato_Healthy": 0.8983433842658997,
+        "Potato_Late_Blight": 0.9000730097293854,
+        "Tomato_Early_Blight": 0.8777121901512146,
+        "Tomato_Healthy": 0.9555177927017212,
+        "Tomato_Late_Blight": 0.8489871263504029
+      },
+      "supported_total": 665,
+      "supported_accepted": 577,
+      "supported_rejected": 88,
+      "supported_coverage_percent": 86.77,
+      "accepted_supported_classifier_accuracy_percent": 95.67,
+      "accepted_supported_knn_accuracy_percent": 97.75,
+      "supported_per_true_class": {
+        "Potato_Early_Blight": {
+          "total": 100,
+          "accepted": 93,
+          "rejected": 7,
+          "coverage_percent": 93.0
+        },
+        "Potato_Healthy": {
+          "total": 14,
+          "accepted": 11,
+          "rejected": 3,
+          "coverage_percent": 78.57
+        },
+        "Potato_Late_Blight": {
+          "total": 100,
+          "accepted": 91,
+          "rejected": 9,
+          "coverage_percent": 91.0
+        },
+        "Tomato_Early_Blight": {
+          "total": 100,
+          "accepted": 90,
+          "rejected": 10,
+          "coverage_percent": 90.0
+        },
+        "Tomato_Healthy": {
+          "total": 160,
+          "accepted": 138,
+          "rejected": 22,
+          "coverage_percent": 86.25
+        },
+        "Tomato_Late_Blight": {
+          "total": 191,
+          "accepted": 154,
+          "rejected": 37,
+          "coverage_percent": 80.63
+        }
+      },
+      "ood_total": 151,
+      "ood_accepted": 50,
+      "ood_rejected": 101,
+      "ood_false_accept_rate_percent": 33.11,
+      "ood_by_source_category": {
+        "Apple_leaf": {
+          "total": 9,
+          "accepted": 2
+        },
+        "Apple_rust_leaf": {
+          "total": 10,
+          "accepted": 4
+        },
+        "Apple_Scab_Leaf": {
+          "total": 10,
+          "accepted": 1
+        },
+        "Bell_pepper_leaf": {
+          "total": 8,
+          "accepted": 3
+        },
+        "Bell_pepper_leaf_spot": {
+          "total": 9,
+          "accepted": 5
+        },
+        "Blueberry_leaf": {
+          "total": 11,
+          "accepted": 2
+        },
+        "Cherry_leaf": {
+          "total": 10,
+          "accepted": 3
+        },
+        "Corn_Gray_leaf_spot": {
+          "total": 4,
+          "accepted": 1
+        },
+        "Corn_leaf_blight": {
+          "total": 12,
+          "accepted": 3
+        },
+        "Corn_rust_leaf": {
+          "total": 10,
+          "accepted": 3
+        },
+        "grape_leaf": {
+          "total": 12,
+          "accepted": 3
+        },
+        "grape_leaf_black_rot": {
+          "total": 8,
+          "accepted": 4
+        },
+        "Peach_leaf": {
+          "total": 9,
+          "accepted": 2
+        },
+        "Raspberry_leaf": {
+          "total": 7,
+          "accepted": 4
+        },
+        "Soyabean_leaf": {
+          "total": 8,
+          "accepted": 0
+        },
+        "Squash_Powdery_mildew_leaf": {
+          "total": 6,
+          "accepted": 4
+        },
+        "Strawberry_leaf": {
+          "total": 8,
+          "accepted": 6
+        }
+      },
+      "ood_by_knn_prediction": {
+        "Tomato_Late_Blight": {
+          "total": 96,
+          "accepted": 24
+        },
+        "Tomato_Early_Blight": {
+          "total": 47,
+          "accepted": 26
+        },
+        "Potato_Early_Blight": {
+          "total": 7,
+          "accepted": 0
+        },
+        "Potato_Healthy": {
+          "total": 1,
+          "accepted": 0
+        }
+      },
+      "calibration_percentile": 10,
+      "calibration_predicted_class_counts": {
+        "Potato_Early_Blight": 105,
+        "Potato_Healthy": 14,
+        "Potato_Late_Blight": 104,
+        "Tomato_Early_Blight": 106,
+        "Tomato_Healthy": 159,
+        "Tomato_Late_Blight": 175
+      },
+      "global_fallback_threshold": 0.8983433842658997,
+      "fallback_classes": [
+        "Potato_Healthy"
+      ]
+    },
+    {
+      "thresholds": {
+        "Potato_Early_Blight": 0.9714775800704956,
+        "Potato_Healthy": 0.9378275990486145,
+        "Potato_Late_Blight": 0.9402378916740417,
+        "Tomato_Early_Blight": 0.9279466867446899,
+        "Tomato_Healthy": 0.9617009401321411,
+        "Tomato_Late_Blight": 0.8863219857215882
+      },
+      "supported_total": 665,
+      "supported_accepted": 512,
+      "supported_rejected": 153,
+      "supported_coverage_percent": 76.99,
+      "accepted_supported_classifier_accuracy_percent": 97.27,
+      "accepted_supported_knn_accuracy_percent": 99.02,
+      "supported_per_true_class": {
+        "Potato_Early_Blight": {
+          "total": 100,
+          "accepted": 83,
+          "rejected": 17,
+          "coverage_percent": 83.0
+        },
+        "Potato_Healthy": {
+          "total": 14,
+          "accepted": 8,
+          "rejected": 6,
+          "coverage_percent": 57.14
+        },
+        "Potato_Late_Blight": {
+          "total": 100,
+          "accepted": 76,
+          "rejected": 24,
+          "coverage_percent": 76.0
+        },
+        "Tomato_Early_Blight": {
+          "total": 100,
+          "accepted": 86,
+          "rejected": 14,
+          "coverage_percent": 86.0
+        },
+        "Tomato_Healthy": {
+          "total": 160,
+          "accepted": 119,
+          "rejected": 41,
+          "coverage_percent": 74.38
+        },
+        "Tomato_Late_Blight": {
+          "total": 191,
+          "accepted": 140,
+          "rejected": 51,
+          "coverage_percent": 73.3
+        }
+      },
+      "ood_total": 151,
+      "ood_accepted": 23,
+      "ood_rejected": 128,
+      "ood_false_accept_rate_percent": 15.23,
+      "ood_by_source_category": {
+        "Apple_leaf": {
+          "total": 9,
+          "accepted": 2
+        },
+        "Apple_rust_leaf": {
+          "total": 10,
+          "accepted": 2
+        },
+        "Apple_Scab_Leaf": {
+          "total": 10,
+          "accepted": 0
+        },
+        "Bell_pepper_leaf": {
+          "total": 8,
+          "accepted": 2
+        },
+        "Bell_pepper_leaf_spot": {
+          "total": 9,
+          "accepted": 3
+        },
+        "Blueberry_leaf": {
+          "total": 11,
+          "accepted": 1
+        },
+        "Cherry_leaf": {
+          "total": 10,
+          "accepted": 2
+        },
+        "Corn_Gray_leaf_spot": {
+          "total": 4,
+          "accepted": 1
+        },
+        "Corn_leaf_blight": {
+          "total": 12,
+          "accepted": 0
+        },
+        "Corn_rust_leaf": {
+          "total": 10,
+          "accepted": 1
+        },
+        "grape_leaf": {
+          "total": 12,
+          "accepted": 2
+        },
+        "grape_leaf_black_rot": {
+          "total": 8,
+          "accepted": 2
+        },
+        "Peach_leaf": {
+          "total": 9,
+          "accepted": 0
+        },
+        "Raspberry_leaf": {
+          "total": 7,
+          "accepted": 3
+        },
+        "Soyabean_leaf": {
+          "total": 8,
+          "accepted": 0
+        },
+        "Squash_Powdery_mildew_leaf": {
+          "total": 6,
+          "accepted": 0
+        },
+        "Strawberry_leaf": {
+          "total": 8,
+          "accepted": 2
+        }
+      },
+      "ood_by_knn_prediction": {
+        "Tomato_Late_Blight": {
+          "total": 96,
+          "accepted": 14
+        },
+        "Tomato_Early_Blight": {
+          "total": 47,
+          "accepted": 9
+        },
+        "Potato_Early_Blight": {
+          "total": 7,
+          "accepted": 0
+        },
+        "Potato_Healthy": {
+          "total": 1,
+          "accepted": 0
+        }
+      },
+      "calibration_percentile": 20,
+      "calibration_predicted_class_counts": {
+        "Potato_Early_Blight": 105,
+        "Potato_Healthy": 14,
+        "Potato_Late_Blight": 104,
+        "Tomato_Early_Blight": 106,
+        "Tomato_Healthy": 159,
+        "Tomato_Late_Blight": 175
+      },
+      "global_fallback_threshold": 0.9378275990486145,
+      "fallback_classes": [
+        "Potato_Healthy"
+      ]
+    },
+    {
+      "thresholds": {
+        "Potato_Early_Blight": 0.9745847821235657,
+        "Potato_Healthy": 0.9533439159393311,
+        "Potato_Late_Blight": 0.9508707582950592,
+        "Tomato_Early_Blight": 0.9588964581489563,
+        "Tomato_Healthy": 0.9654165148735047,
+        "Tomato_Late_Blight": 0.9083046674728393
+      },
+      "supported_total": 665,
+      "supported_accepted": 448,
+      "supported_rejected": 217,
+      "supported_coverage_percent": 67.37,
+      "accepted_supported_classifier_accuracy_percent": 97.99,
+      "accepted_supported_knn_accuracy_percent": 99.33,
+      "supported_per_true_class": {
+        "Potato_Early_Blight": {
+          "total": 100,
+          "accepted": 72,
+          "rejected": 28,
+          "coverage_percent": 72.0
+        },
+        "Potato_Healthy": {
+          "total": 14,
+          "accepted": 4,
+          "rejected": 10,
+          "coverage_percent": 28.57
+        },
+        "Potato_Late_Blight": {
+          "total": 100,
+          "accepted": 66,
+          "rejected": 34,
+          "coverage_percent": 66.0
+        },
+        "Tomato_Early_Blight": {
+          "total": 100,
+          "accepted": 77,
+          "rejected": 23,
+          "coverage_percent": 77.0
+        },
+        "Tomato_Healthy": {
+          "total": 160,
+          "accepted": 108,
+          "rejected": 52,
+          "coverage_percent": 67.5
+        },
+        "Tomato_Late_Blight": {
+          "total": 191,
+          "accepted": 121,
+          "rejected": 70,
+          "coverage_percent": 63.35
+        }
+      },
+      "ood_total": 151,
+      "ood_accepted": 13,
+      "ood_rejected": 138,
+      "ood_false_accept_rate_percent": 8.61,
+      "ood_by_source_category": {
+        "Apple_leaf": {
+          "total": 9,
+          "accepted": 1
+        },
+        "Apple_rust_leaf": {
+          "total": 10,
+          "accepted": 1
+        },
+        "Apple_Scab_Leaf": {
+          "total": 10,
+          "accepted": 0
+        },
+        "Bell_pepper_leaf": {
+          "total": 8,
+          "accepted": 2
+        },
+        "Bell_pepper_leaf_spot": {
+          "total": 9,
+          "accepted": 1
+        },
+        "Blueberry_leaf": {
+          "total": 11,
+          "accepted": 1
+        },
+        "Cherry_leaf": {
+          "total": 10,
+          "accepted": 2
+        },
+        "Corn_Gray_leaf_spot": {
+          "total": 4,
+          "accepted": 0
+        },
+        "Corn_leaf_blight": {
+          "total": 12,
+          "accepted": 0
+        },
+        "Corn_rust_leaf": {
+          "total": 10,
+          "accepted": 0
+        },
+        "grape_leaf": {
+          "total": 12,
+          "accepted": 0
+        },
+        "grape_leaf_black_rot": {
+          "total": 8,
+          "accepted": 2
+        },
+        "Peach_leaf": {
+          "total": 9,
+          "accepted": 0
+        },
+        "Raspberry_leaf": {
+          "total": 7,
+          "accepted": 3
+        },
+        "Soyabean_leaf": {
+          "total": 8,
+          "accepted": 0
+        },
+        "Squash_Powdery_mildew_leaf": {
+          "total": 6,
+          "accepted": 0
+        },
+        "Strawberry_leaf": {
+          "total": 8,
+          "accepted": 0
+        }
+      },
+      "ood_by_knn_prediction": {
+        "Tomato_Late_Blight": {
+          "total": 96,
+          "accepted": 9
+        },
+        "Tomato_Early_Blight": {
+          "total": 47,
+          "accepted": 4
+        },
+        "Potato_Early_Blight": {
+          "total": 7,
+          "accepted": 0
+        },
+        "Potato_Healthy": {
+          "total": 1,
+          "accepted": 0
+        }
+      },
+      "calibration_percentile": 30,
+      "calibration_predicted_class_counts": {
+        "Potato_Early_Blight": 105,
+        "Potato_Healthy": 14,
+        "Potato_Late_Blight": 104,
+        "Tomato_Early_Blight": 106,
+        "Tomato_Healthy": 159,
+        "Tomato_Late_Blight": 175
+      },
+      "global_fallback_threshold": 0.9533439159393311,
+      "fallback_classes": [
+        "Potato_Healthy"
+      ]
+    }
+  ],
+  "method_note": "Thresholds are calibrated separately using the kNN-predicted class on calibration data. The threshold applied to a query is selected using its kNN-predicted class.",
+  "limitations": [
+    "Exploratory evaluation only.",
+    "Class-specific calibration can be unstable with small samples.",
+    "Calibration and held-out images come from the same dataset source.",
+    "PlantDoc is a limited external sample.",
+    "Do not deploy thresholds without broader independent testing."
+  ]
+}

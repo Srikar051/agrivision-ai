@@ -1,0 +1,111 @@
+{
+  "total_images": 1328,
+  "accuracy": 0.9781626506024096,
+  "macro_precision": 0.9697010137755901,
+  "macro_recall": 0.9844578489209225,
+  "macro_f1": 0.9767126792137013,
+  "per_class": [
+    {
+      "class_name": "Potato_Early_Blight",
+      "support": 200,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_name": "Potato_Healthy",
+      "support": 28,
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1": 0.9655172413793104
+    },
+    {
+      "class_name": "Potato_Late_Blight",
+      "support": 200,
+      "precision": 0.9702970297029703,
+      "recall": 0.98,
+      "f1": 0.9751243781094527
+    },
+    {
+      "class_name": "Tomato_Early_Blight",
+      "support": 200,
+      "precision": 0.933649289099526,
+      "recall": 0.985,
+      "f1": 0.9586374695863747
+    },
+    {
+      "class_name": "Tomato_Healthy",
+      "support": 319,
+      "precision": 1.0,
+      "recall": 0.9968652037617555,
+      "f1": 0.9984301412872841
+    },
+    {
+      "class_name": "Tomato_Late_Blight",
+      "support": 381,
+      "precision": 0.9809264305177112,
+      "recall": 0.9448818897637795,
+      "f1": 0.9625668449197862
+    }
+  ],
+  "confusion_matrix": [
+    [
+      200,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      28,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      196,
+      0,
+      0,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      197,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      318,
+      0
+    ],
+    [
+      0,
+      2,
+      6,
+      13,
+      0,
+      360
+    ]
+  ],
+  "checkpoint": "experiments\\efficientnet_leafsafe_v2\\best_model.pth",
+  "evaluation_partition": "dataset_leafsafe/val",
+  "exact_hash_training_overlap": 0,
+  "elapsed_seconds": 24.96,
+  "limitations": [
+    "Exact SHA-256 separation does not guarantee physical-leaf independence.",
+    "Some images lack original leaf-group provenance metadata.",
+    "PlantVillage-like validation is not equivalent to field deployment.",
+    "This validation partition must not be reused for repeated model selection."
+  ]
+}

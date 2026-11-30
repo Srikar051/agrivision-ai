@@ -1,0 +1,77 @@
+{
+  "experiment": "EfficientNet-B0 kNN feature-space OOD baseline",
+  "method": "L2-normalized EfficientNet embeddings, top-5 cosine neighbours, similarity-weighted voting",
+  "k": 5,
+  "model_device": "cpu",
+  "model_classes": [
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Late_Blight"
+  ],
+  "training_images": 5310,
+  "calibration_images": 663,
+  "heldout_supported_images": 665,
+  "plantdoc_ood_images": 151,
+  "heldout_classifier_accuracy_percent": 93.23,
+  "heldout_knn_class_accuracy_percent": 96.09,
+  "classifier_knn_agreement_counts": {
+    "calibration": 641,
+    "heldout": 635,
+    "plantdoc": 94
+  },
+  "threshold_results": [
+    {
+      "calibration_percentile": 5,
+      "knn_similarity_threshold": 0.8642007291316987,
+      "calibration_coverage_percent": 94.87,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 616,
+      "heldout_supported_coverage_percent": 92.63,
+      "classifier_accuracy_among_accepted_percent": 94.97,
+      "knn_class_accuracy_among_accepted_percent": 96.92,
+      "ood_total": 151,
+      "ood_accepted": 51,
+      "ood_rejected": 100,
+      "ood_false_accept_rate_percent": 33.77
+    },
+    {
+      "calibration_percentile": 10,
+      "knn_similarity_threshold": 0.8983433842658997,
+      "calibration_coverage_percent": 89.89,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 588,
+      "heldout_supported_coverage_percent": 88.42,
+      "classifier_accuracy_among_accepted_percent": 95.92,
+      "knn_class_accuracy_among_accepted_percent": 97.96,
+      "ood_total": 151,
+      "ood_accepted": 29,
+      "ood_rejected": 122,
+      "ood_false_accept_rate_percent": 19.21
+    },
+    {
+      "calibration_percentile": 20,
+      "knn_similarity_threshold": 0.9378275990486145,
+      "calibration_coverage_percent": 79.94,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 520,
+      "heldout_supported_coverage_percent": 78.2,
+      "classifier_accuracy_among_accepted_percent": 97.12,
+      "knn_class_accuracy_among_accepted_percent": 98.85,
+      "ood_total": 151,
+      "ood_accepted": 11,
+      "ood_rejected": 140,
+      "ood_false_accept_rate_percent": 7.28
+    }
+  ],
+  "elapsed_seconds": 109.12,
+  "limitations": [
+    "Exploratory kNN OOD baseline.",
+    "Neighbour similarity is not a calibrated probability.",
+    "PlantDoc is a limited external evaluation sample.",
+    "Training-set representations may contain dataset-specific biases.",
+    "Thresholds require broader independent evaluation before deployment."
+  ]
+}

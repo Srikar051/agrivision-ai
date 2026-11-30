@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Multicrop Lab | AgriVision AI</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #183527;
+            background: #f4f8f4;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header {
+            background: #17623e;
+            color: white;
+            padding: 22px max(20px, calc((100% - 900px)/2));
+        }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #dce8dd;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            background: #fff1cf;
+            color: #795000;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .muted { color: #586c60; line-height: 1.65; }
+        .warning {
+            border-left: 4px solid #bd7a16;
+            padding: 14px 18px;
+            background: #fff8e9;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .upload {
+            border: 2px dashed #a9cbb4;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 18px;
+        }
+        input[type=file] {
+            max-width: 100%;
+            margin: 12px 0;
+        }
+        button {
+            background: #17623e;
+            color: white;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 320px;
+            margin: 16px auto;
+            border-radius: 10px;
+        }
+        a { color: #17623e; }
+    </style>
+
+<style>
+.prediction-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e1e9e2;
+}
+.prediction-item .score {
+    font-weight: 700;
+    margin-top: 8px;
+}
+.score-track {
+    height: 9px;
+    border-radius: 10px;
+    background: #e4ede6;
+    overflow: hidden;
+    margin-top: 8px;
+}
+.score-fill {
+    height: 100%;
+    background: #248755;
+}
+.result-image {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 14px auto 24px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+<header>
+    <h1>AgriVision AI — Multicrop Lab</h1>
+</header>
+
+<main>
+    <section class="card">
+        <span class="badge">EXPERIMENTAL · NOT FIELD VALIDATED</span>
+        <h2>38-class crop condition classifier</h2>
+        <p class="muted">
+            Explore the experimental EfficientNet-B0 model trained
+            on PlantVillage images. The model predicts crop-condition
+            classes, not 38 different crops.
+        </p>
+
+        <div class="warning">
+            <strong>Important:</strong>
+            Predictions are preliminary and model scores are
+            uncalibrated. This is not a confirmed plant disease
+            diagnosis. Treatment recommendations are unavailable
+            pending expert review.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Upload a leaf image</h2>
+        <p class="muted">
+            Supported formats: JPEG, PNG and WEBP. Maximum 8 MB.
+        </p>
+
+        <form id="prediction-form"
+              method="post"
+              action="/experimental/multicrop/analyze"
+              enctype="multipart/form-data">
+            <div class="upload">
+                <input id="leaf-file"
+                       type="file"
+                       name="file"
+                       accept="image/jpeg,image/png,image/webp"
+                       required>
+                <img id="preview"
+                     alt="Selected leaf image preview">
+                <p id="file-info" class="muted">
+                    No image selected
+                </p>
+                <button id="submit-button" type="submit">
+                    Analyze image
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Model limitations</h2>
+        <p class="muted">
+            The model has been evaluated on a reserved PlantVillage
+            test split. This does not establish accuracy on images
+            taken in real farms, under different lighting conditions,
+            or with unseen diseases and pests.
+        </p>
+        <p class="muted">
+            Severity estimation, pest detection and treatment
+            guidance are not part of this experimental interface.
+        </p>
+        <a href="/">Return to the existing AgriVision AI application</a>
+    </section>
+<!-- AGRIVISION_MULTICROP_RESULTS_SLOT -->
+</main>
+
+<script>
+(() => {
+    const input = document.getElementById("leaf-file");
+    const preview = document.getElementById("preview");
+    const info = document.getElementById("file-info");
+    const form = document.getElementById("prediction-form");
+    const button = document.getElementById("submit-button");
+    let previewUrl = null;
+
+    input.addEventListener("change", () => {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+
+        const file = input.files[0];
+
+        if (!file) {
+            info.textContent = "No image selected";
+            return;
+        }
+
+        const allowed = [
+            "image/jpeg", "image/png", "image/webp"
+        ];
+
+        if (!allowed.includes(file.type) ||
+            file.size > 8 * 1024 * 1024) {
+            info.textContent =
+                "Choose a JPEG, PNG or WEBP image under 8 MB.";
+            input.value = "";
+            return;
+        }
+
+        info.textContent = file.name;
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.style.display = "block";
+    });
+
+    form.addEventListener("submit", () => {
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+    });
+
+    window.addEventListener("pagehide", () => {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+    });
+})();
+</script>
+</body>
+</html>

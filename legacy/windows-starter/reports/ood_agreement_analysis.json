@@ -1,0 +1,119 @@
+{
+  "experiment": "Classifier and centroid agreement",
+  "input": "reports\\feature_ood_predictions.csv",
+  "calibration_count": 663,
+  "heldout_count": 665,
+  "ood_count": 151,
+  "class_agreement": {
+    "Calibration": {
+      "total": 663,
+      "agreement": 604,
+      "disagreement": 59,
+      "agreement_percent": 91.1
+    },
+    "Supported_Heldout": {
+      "total": 665,
+      "agreement": 607,
+      "disagreement": 58,
+      "agreement_percent": 91.28
+    },
+    "PlantDoc_OOD": {
+      "total": 151,
+      "agreement": 128,
+      "disagreement": 23,
+      "agreement_percent": 84.77
+    }
+  },
+  "threshold_results": [
+    {
+      "threshold": 0.56173,
+      "agreement_required": false,
+      "supported_total": 665,
+      "supported_accepted": 616,
+      "supported_rejected": 49,
+      "supported_coverage_percent": 92.63,
+      "classifier_accuracy_among_accepted_percent": 94.32,
+      "ood_total": 151,
+      "ood_accepted": 49,
+      "ood_rejected": 102,
+      "ood_false_accept_rate_percent": 32.45,
+      "calibration_percentile": 5
+    },
+    {
+      "threshold": 0.56173,
+      "agreement_required": true,
+      "supported_total": 665,
+      "supported_accepted": 574,
+      "supported_rejected": 91,
+      "supported_coverage_percent": 86.32,
+      "classifier_accuracy_among_accepted_percent": 94.6,
+      "ood_total": 151,
+      "ood_accepted": 45,
+      "ood_rejected": 106,
+      "ood_false_accept_rate_percent": 29.8,
+      "calibration_percentile": 5
+    },
+    {
+      "threshold": 0.619693,
+      "agreement_required": false,
+      "supported_total": 665,
+      "supported_accepted": 573,
+      "supported_rejected": 92,
+      "supported_coverage_percent": 86.17,
+      "classifier_accuracy_among_accepted_percent": 94.59,
+      "ood_total": 151,
+      "ood_accepted": 40,
+      "ood_rejected": 111,
+      "ood_false_accept_rate_percent": 26.49,
+      "calibration_percentile": 10
+    },
+    {
+      "threshold": 0.619693,
+      "agreement_required": true,
+      "supported_total": 665,
+      "supported_accepted": 540,
+      "supported_rejected": 125,
+      "supported_coverage_percent": 81.2,
+      "classifier_accuracy_among_accepted_percent": 94.81,
+      "ood_total": 151,
+      "ood_accepted": 37,
+      "ood_rejected": 114,
+      "ood_false_accept_rate_percent": 24.5,
+      "calibration_percentile": 10
+    },
+    {
+      "threshold": 0.670348,
+      "agreement_required": false,
+      "supported_total": 665,
+      "supported_accepted": 512,
+      "supported_rejected": 153,
+      "supported_coverage_percent": 76.99,
+      "classifier_accuracy_among_accepted_percent": 94.92,
+      "ood_total": 151,
+      "ood_accepted": 31,
+      "ood_rejected": 120,
+      "ood_false_accept_rate_percent": 20.53,
+      "calibration_percentile": 20
+    },
+    {
+      "threshold": 0.670348,
+      "agreement_required": true,
+      "supported_total": 665,
+      "supported_accepted": 493,
+      "supported_rejected": 172,
+      "supported_coverage_percent": 74.14,
+      "classifier_accuracy_among_accepted_percent": 95.33,
+      "ood_total": 151,
+      "ood_accepted": 30,
+      "ood_rejected": 121,
+      "ood_false_accept_rate_percent": 19.87,
+      "calibration_percentile": 20
+    }
+  ],
+  "limitations": [
+    "Exploratory evaluation only.",
+    "Agreement is not proof of a correct diagnosis.",
+    "The PlantDoc sample is limited.",
+    "Thresholds require independent validation before deployment."
+  ]
+}

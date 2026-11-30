@@ -1,0 +1,11 @@
+k,rule,similarity_threshold,supported_accepted,supported_total,supported_coverage_percent,accepted_classifier_accuracy_percent,ood_accepted,ood_total,ood_false_acceptance_percent
+5,similarity_only,0.9337545037269592,533,664,80.27,96.44,12,151,7.95
+5,similarity_plus_agreement,0.9337545037269592,523,664,78.77,98.28,11,151,7.28
+5,similarity_plus_confidence_p5,0.9337545037269592,516,664,77.71,96.71,12,151,7.95
+5,similarity_plus_confidence_p10,0.9337545037269592,494,664,74.4,97.77,12,151,7.95
+5,similarity_plus_confidence_p20,0.9337545037269592,455,664,68.52,98.02,10,151,6.62
+10,similarity_only,0.9287288188934326,528,664,79.52,96.59,11,151,7.28
+10,similarity_plus_agreement,0.9287288188934326,519,664,78.16,98.27,10,151,6.62
+10,similarity_plus_confidence_p5,0.9287288188934326,511,664,76.96,96.87,11,151,7.28
+10,similarity_plus_confidence_p10,0.9287288188934326,489,664,73.64,97.96,11,151,7.28
+10,similarity_plus_confidence_p20,0.9287288188934326,450,664,67.77,98.0,10,151,6.62

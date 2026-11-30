@@ -1,0 +1,73 @@
+{
+  "experiment": "EfficientNet-B0 feature-space OOD baseline",
+  "method": "L2-normalized embeddings and class centroid cosine similarity",
+  "model_device": "cpu",
+  "model_classes": [
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Late_Blight"
+  ],
+  "training_images": 5310,
+  "training_centroid_counts": {
+    "Potato_Early_Blight": 800,
+    "Potato_Healthy": 124,
+    "Potato_Late_Blight": 800,
+    "Tomato_Early_Blight": 800,
+    "Tomato_Healthy": 1266,
+    "Tomato_Late_Blight": 1520
+  },
+  "calibration_images": 663,
+  "heldout_supported_images": 665,
+  "plantdoc_ood_images": 151,
+  "heldout_model_accuracy_percent": 93.23,
+  "heldout_nearest_centroid_class_accuracy_percent": 86.62,
+  "threshold_results": [
+    {
+      "calibration_percentile": 5,
+      "cosine_similarity_threshold": 0.5620717800215772,
+      "calibration_coverage_percent": 94.87,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 615,
+      "heldout_supported_coverage_percent": 92.48,
+      "heldout_accuracy_among_accepted_percent": 94.31,
+      "ood_total": 151,
+      "ood_accepted": 49,
+      "ood_false_accept_rate_percent": 32.45
+    },
+    {
+      "calibration_percentile": 10,
+      "cosine_similarity_threshold": 0.6201752594463509,
+      "calibration_coverage_percent": 89.89,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 573,
+      "heldout_supported_coverage_percent": 86.17,
+      "heldout_accuracy_among_accepted_percent": 94.59,
+      "ood_total": 151,
+      "ood_accepted": 40,
+      "ood_false_accept_rate_percent": 26.49
+    },
+    {
+      "calibration_percentile": 20,
+      "cosine_similarity_threshold": 0.6714739198704457,
+      "calibration_coverage_percent": 79.94,
+      "heldout_supported_total": 665,
+      "heldout_supported_accepted": 512,
+      "heldout_supported_coverage_percent": 76.99,
+      "heldout_accuracy_among_accepted_percent": 94.92,
+      "ood_total": 151,
+      "ood_accepted": 30,
+      "ood_false_accept_rate_percent": 19.87
+    }
+  ],
+  "elapsed_seconds": 123.99,
+  "limitations": [
+    "This is an exploratory centroid-based OOD baseline.",
+    "Centroid similarity is not a calibrated probability.",
+    "A single centroid may not represent all within-class variation.",
+    "PlantDoc is a limited external evaluation sample.",
+    "Do not deploy thresholds without broader independent testing."
+  ]
+}

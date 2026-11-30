@@ -1,0 +1,108 @@
+{
+  "architecture": "efficientnet_b0",
+  "classes": [
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Late_Blight"
+  ],
+  "seed": 42,
+  "epochs": 12,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "pretrained_imagenet": true,
+  "training_images": 4513,
+  "internal_dev_images": 797,
+  "best_internal_dev_accuracy": 0.9962358845671268,
+  "elapsed_seconds": 3473.5,
+  "external_validation_used": false,
+  "split_limitation": "Internal split groups exact file hashes only. Physical-leaf group independence is not established.",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2709326485150039,
+      "train_accuracy": 0.9126966541103478,
+      "dev_loss": 0.11774023416115571,
+      "dev_accuracy": 0.958594730238394
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.10371042797026206,
+      "train_accuracy": 0.9694216707290051,
+      "dev_loss": 0.07656511787787884,
+      "dev_accuracy": 0.9761606022584692
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.05241124768391228,
+      "train_accuracy": 0.982051850210503,
+      "dev_loss": 0.0724169849023723,
+      "dev_accuracy": 0.9774153074027604
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.055653473092195614,
+      "train_accuracy": 0.9813871039220031,
+      "dev_loss": 0.03090411409486051,
+      "dev_accuracy": 0.9962358845671268
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.045399499209149895,
+      "train_accuracy": 0.9869266563261688,
+      "dev_loss": 0.041985226953121714,
+      "dev_accuracy": 0.9849435382685069
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.02274494259959756,
+      "train_accuracy": 0.9942388654996677,
+      "dev_loss": 0.02575879588067372,
+      "dev_accuracy": 0.9949811794228356
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.02483563275862078,
+      "train_accuracy": 0.9920230445380013,
+      "dev_loss": 0.06046759272544221,
+      "dev_accuracy": 0.9849435382685069
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.048341896858767136,
+      "train_accuracy": 0.9860403279415023,
+      "dev_loss": 0.03744991197157081,
+      "dev_accuracy": 0.9937264742785445
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.028697070826002667,
+      "train_accuracy": 0.9911367161533348,
+      "dev_loss": 0.030680155551487485,
+      "dev_accuracy": 0.9924717691342535
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.022130174639928033,
+      "train_accuracy": 0.9918014624418346,
+      "dev_loss": 0.06966979556166106,
+      "dev_accuracy": 0.9849435382685069
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.017868110687971225,
+      "train_accuracy": 0.9944604475958343,
+      "dev_loss": 0.04799572045572166,
+      "dev_accuracy": 0.9924717691342535
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.021387624870292877,
+      "train_accuracy": 0.9926877908265013,
+      "dev_loss": 0.04598989451154855,
+      "dev_accuracy": 0.9937264742785445
+    }
+  ]
+}

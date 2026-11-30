@@ -1,0 +1,17 @@
+{
+  "repository": "uqtwei2/PlantWild",
+  "revision": "527a72eb8f00c95e41698bb09d982c7d4625dce3",
+  "archives": [
+    {
+      "name": "plantwild.zip",
+      "size_bytes": 2708493416,
+      "size_gb": 2.522
+    },
+    {
+      "name": "plantwild_v2.zip",
+      "size_bytes": 1640342849,
+      "size_gb": 1.528
+    }
+  ],
+  "readme": "---\nlicense: cc-by-nc-nd-4.0\nlanguage:\n- en\ntags:\n- Plant Disease\n- Multimodal\n---\nExisting deep-learning methods have achieved remarkable performance in recognizing in-laboratory plant disease images. \nHowever, their performance often significantly degrades in classifying in-the-wild images. \nFurthermore, we observed that in-the-wild plant images may exhibit similar appearances across various diseases (i.e., small inter-class discrepancy) while the same diseases may look quite different (i.e., large intra-class variance). \nMotivated by this observation, we propose an in-the-wild multimodal plant disease recognition dataset, PlantWild, which contains the largest number of disease classes but also text-based descriptions for each disease. \nPlantWild is currently the largest dataset containing wild plant disease images, containing 18,542 images of 89 classes.\n\nWe invited experts in the field of agriculture to refine our dataset. We also added images of new types of diseases according to experts' suggestions. \nThe obtained dataset, PlantWild_v2, has enhanced data reliability and the number of classes has been expanded to 115.\n\nBoth versions can be downloaded.\n"
+}

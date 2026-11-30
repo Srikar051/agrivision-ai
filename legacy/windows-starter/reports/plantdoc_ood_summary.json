@@ -1,0 +1,139 @@
+{
+  "evaluation": "PlantDoc exploratory OOD evaluation",
+  "dataset": "datasets\\external\\PlantDoc-Extracted\\unsupported_crops",
+  "model": "models\\plant_disease_model.pth",
+  "model_sha256": "61c73bb42fd29c824a090f0a3d1556f250ced9555a6834708a1cd711462265a6",
+  "device": "cpu",
+  "model_classes": [
+    "Potato_Early_Blight",
+    "Potato_Healthy",
+    "Potato_Late_Blight",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Late_Blight"
+  ],
+  "total_images": 151,
+  "successful_predictions": 151,
+  "failed_predictions": 0,
+  "elapsed_seconds": 10.001,
+  "average_seconds_per_image": 0.0662,
+  "source_category_counts": {
+    "Apple_Scab_Leaf": 10,
+    "Apple_leaf": 9,
+    "Apple_rust_leaf": 10,
+    "Bell_pepper_leaf": 8,
+    "Bell_pepper_leaf_spot": 9,
+    "Blueberry_leaf": 11,
+    "Cherry_leaf": 10,
+    "Corn_Gray_leaf_spot": 4,
+    "Corn_leaf_blight": 12,
+    "Corn_rust_leaf": 10,
+    "Peach_leaf": 9,
+    "Raspberry_leaf": 7,
+    "Soyabean_leaf": 8,
+    "Squash_Powdery_mildew_leaf": 6,
+    "Strawberry_leaf": 8,
+    "grape_leaf": 12,
+    "grape_leaf_black_rot": 8
+  },
+  "predicted_class_counts": {
+    "Potato_Early_Blight": 9,
+    "Potato_Healthy": 48,
+    "Tomato_Early_Blight": 41,
+    "Tomato_Late_Blight": 53
+  },
+  "confidence_band_counts": {
+    "40_to_59": 44,
+    "60_to_79": 53,
+    "80_or_above": 42,
+    "below_40": 12
+  },
+  "category_prediction_counts": {
+    "Apple_Scab_Leaf": {
+      "Potato_Early_Blight": 2,
+      "Potato_Healthy": 1,
+      "Tomato_Early_Blight": 1,
+      "Tomato_Late_Blight": 6
+    },
+    "Apple_leaf": {
+      "Potato_Healthy": 5,
+      "Tomato_Early_Blight": 3,
+      "Tomato_Late_Blight": 1
+    },
+    "Apple_rust_leaf": {
+      "Potato_Early_Blight": 3,
+      "Tomato_Early_Blight": 4,
+      "Tomato_Late_Blight": 3
+    },
+    "Bell_pepper_leaf": {
+      "Potato_Healthy": 2,
+      "Tomato_Early_Blight": 1,
+      "Tomato_Late_Blight": 5
+    },
+    "Bell_pepper_leaf_spot": {
+      "Potato_Healthy": 1,
+      "Tomato_Early_Blight": 6,
+      "Tomato_Late_Blight": 2
+    },
+    "Blueberry_leaf": {
+      "Potato_Early_Blight": 1,
+      "Potato_Healthy": 5,
+      "Tomato_Early_Blight": 2,
+      "Tomato_Late_Blight": 3
+    },
+    "Cherry_leaf": {
+      "Potato_Healthy": 5,
+      "Tomato_Late_Blight": 5
+    },
+    "Corn_Gray_leaf_spot": {
+      "Potato_Early_Blight": 1,
+      "Potato_Healthy": 1,
+      "Tomato_Early_Blight": 1,
+      "Tomato_Late_Blight": 1
+    },
+    "Corn_leaf_blight": {
+      "Potato_Healthy": 1,
+      "Tomato_Early_Blight": 6,
+      "Tomato_Late_Blight": 5
+    },
+    "Corn_rust_leaf": {
+      "Potato_Early_Blight": 1,
+      "Potato_Healthy": 2,
+      "Tomato_Early_Blight": 4,
+      "Tomato_Late_Blight": 3
+    },
+    "Peach_leaf": {
+      "Potato_Healthy": 7,
+      "Tomato_Early_Blight": 2
+    },
+    "Raspberry_leaf": {
+      "Potato_Healthy": 3,
+      "Tomato_Late_Blight": 4
+    },
+    "Soyabean_leaf": {
+      "Potato_Healthy": 7,
+      "Tomato_Late_Blight": 1
+    },
+    "Squash_Powdery_mildew_leaf": {
+      "Potato_Early_Blight": 1,
+      "Tomato_Early_Blight": 2,
+      "Tomato_Late_Blight": 3
+    },
+    "Strawberry_leaf": {
+      "Potato_Healthy": 1,
+      "Tomato_Early_Blight": 2,
+      "Tomato_Late_Blight": 5
+    },
+    "grape_leaf": {
+      "Potato_Healthy": 7,
+      "Tomato_Early_Blight": 2,
+      "Tomato_Late_Blight": 3
+    },
+    "grape_leaf_black_rot": {
+      "Tomato_Early_Blight": 5,
+      "Tomato_Late_Blight": 3
+    }
+  },
+  "errors": [],
+  "interpretation_note": "All evaluated images belong to categories outside the model's six trained classes. Scores are model softmax outputs, not calibrated probabilities. Confidence bands are descriptive only and are not validated OOD rejection thresholds. This exploratory dataset does not establish production OOD performance."
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "PlantWild v2",
+  "repository": "uqtwei2/PlantWild",
+  "revision": "527a72eb8f00c95e41698bb09d982c7d4625dce3",
+  "archive_sha256": "5c3fd0c6ecf9a346c9d2dd03ff47769c71e581eb1170a68477d718ab43cfee5b",
+  "selection_version": "plantwild_v2_ood_v1",
+  "total_categories": 115,
+  "candidate_categories": 106,
+  "selected_categories": 30,
+  "selected_images": 300,
+  "valid_images": 300,
+  "invalid_images": 0,
+  "exact_overlaps_with_existing": 0,
+  "exact_duplicates_within_selection": 0,
+  "status": "CANDIDATE_ONLY_NOT_FINAL_TEST",
+  "limitations": [
+    "Crop category filter requires manual review.",
+    "Exact hashing does not detect resized or near-duplicate images.",
+    "No model evaluation has been performed.",
+    "No official test split has been established.",
+    "The candidate selection is not yet a final independent evaluation set."
+  ]
+}

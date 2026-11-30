@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#287447">
+    <title>{{ ui.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+
+    <style>
+        /* Additional styles for the experimental damage visualisations */
+        .damage-preview {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid #dce8dd;
+        }
+
+        .damage-preview h3 {
+            color: #175b36;
+            margin: 0 0 10px;
+        }
+
+        .damage-preview-description {
+            color: #64756a;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .damage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .damage-item {
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #dce8dd;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .damage-item h4 {
+            margin: 10px 0 14px;
+            color: #175b36;
+        }
+
+        .damage-image-frame {
+            overflow: hidden;
+            border-radius: 9px;
+            background: #f0f3f0;
+            border: 1px solid #e0e8e0;
+        }
+
+        .damage-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: contain;
+        }
+
+        .damage-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #e8f5eb;
+            color: #17633b;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .damage-caption {
+            margin: 12px 0 0;
+            color: #64756a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .red-swatch {
+            background: #ff2424;
+        }
+
+        .damage-disclaimer {
+            margin-top: 18px;
+            padding: 15px;
+            border-left: 4px solid #d97706;
+            border-radius: 7px;
+            background: #fff8e9;
+            color: #654b22;
+            line-height: 1.65;
+        }
+
+        .damage-disclaimer p {
+            margin: 6px 0 0;
+        }
+
+        @media (max-width: 700px) {
+            .damage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main class="shell">
+
+    <!-- HEADER -->
+    <header class="hero">
+        <div class="eyebrow">
+            PLANT HEALTH • IMAGE-BASED SCREENING
+        </div>
+        <h1>{{ ui.title }}</h1>
+        <p>{{ ui.subtitle }}</p>
+    </header>
+
+    <div class="notice">
+        {{ ui.warning }}
+    </div>
+
+    <!-- IMAGE UPLOAD -->
+    <section class="panel upload-panel">
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <label class="field-label" for="file">
+                {{ ui.upload }}
+            </label>
+
+            <input
+                id="file"
+                name="file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                required
+            >
+
+            <label class="field-label" for="language">
+                {{ ui.language }}
+            </label>
+
+            <select id="language" name="language">
+                <option value="en" {% if language == 'en' %}selected{% endif %}>
+                    English
+                </option>
+                <option value="hi" {% if language == 'hi' %}selected{% endif %}>
+                    हिन्दी
+                </option>
+                <option value="te" {% if language == 'te' %}selected{% endif %}>
+                    తెలుగు
+                </option>
+                <option value="bn" {% if language == 'bn' %}selected{% endif %}>
+                    বাংলা
+                </option>
+                <option value="gu" {% if language == 'gu' %}selected{% endif %}>
+                    ગુજરાતી
+                </option>
+                <option value="kn" {% if language == 'kn' %}selected{% endif %}>
+                    ಕನ್ನಡ
+                </option>
+                <option value="ml" {% if language == 'ml' %}selected{% endif %}>
+                    മലയാളം
+                </option>
+                <option value="mr" {% if language == 'mr' %}selected{% endif %}>
+                    मराठी
+                </option>
+                <option value="pa" {% if language == 'pa' %}selected{% endif %}>
+                    ਪੰਜਾਬੀ
+                </option>
+                <option value="ta" {% if language == 'ta' %}selected{% endif %}>
+                    தமிழ்
+                </option>
+            </select>
+
+            <button type="submit" class="primary-button">
+                {{ ui.button }}
+            </button>
+        </form>
+
+        <p class="small upload-help">
+            Use a sharp, well-lit image with one leaf clearly visible.
+            Supported formats: JPG, PNG, WEBP. Maximum 8 MB.
+        </p>
+
+        {% if error %}
+        <div class="error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+    </section>
+
+    {% if results %}
+
+    <!-- DISEASE PREDICTION -->
+    <section class="panel prediction-panel">
+        <h2>{{ ui.result }}</h2>
+
+        <div class="result-heading">
+            <div class="result-title">
+                <div class="muted">{{ ui.confidence }}</div>
+                <h3>{{ advice.title }}</h3>
+            </div>
+
+            <div class="score">
+                {{ "%.1f"|format(top.score * 100) }}%
+            </div>
+        </div>
+
+        <div
+            class="meter"
+            role="img"
+            aria-label="Model confidence {{ '%.1f'|format(top.score * 100) }} percent"
+        >
+            <span style="width: {{ (top.score * 100)|round(1) }}%"></span>
+        </div>
+
+        {% if low_confidence %}
+        <div class="caution">
+            {{ ui.caution }}
+        </div>
+        {% endif %}
+
+        <h4>{{ ui.top }}</h4>
+
+        <ul class="prediction-list">
+            {% for item in results %}
+            <li>
+                <span>{{ item.class_name.replace('_', ' ') }}</span>
+                <strong>{{ "%.1f"|format(item.score * 100) }}%</strong>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <p class="small">
+            These are model predictions, not confirmed diagnoses.
+        </p>
+    </section>
+
+    <!-- VISIBLE DAMAGE ESTIMATE -->
+    <section class="panel severity-card">
+        <h2>
+            {% if language == 'hi' %}
+                दिखाई देने वाली क्षति का अनुमान
+            {% elif language == 'te' %}
+                కనిపించే నష్టం అంచనా
+            {% else %}
+                Visible Damage Estimate
+            {% endif %}
+        </h2>
+
+        {% if severity and severity.available %}
+        <div class="severity-result">
+            <div class="severity-label">{{ severity.label }}</div>
+            <div class="severity-percentage">{{ severity.percent }}%</div>
+
+            <div
+                class="severity-meter"
+                role="img"
+                aria-label="Estimated visible discoloration {{ severity.percent }} percent"
+            >
+                <span style="width: {{ severity.percent }}%"></span>
+            </div>
+
+            <p>{{ severity.message }}</p>
+
+            <p class="small method-label">
+                Segmentation method: {{ severity.method }}
+            </p>
+        </div>
+        {% else %}
+        <div class="severity-unavailable">
+            {% if severity %}
+                {{ severity.message }}
+            {% else %}
+                Visible-damage estimation is unavailable for this image.
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="severity-disclaimer">
+            <strong>
+                {% if language == 'hi' %}
+                    महत्वपूर्ण सीमा
+                {% elif language == 'te' %}
+                    ముఖ్యమైన పరిమితి
+                {% else %}
+                    Important limitation
+                {% endif %}
+            </strong>
+
+            <p>
+                This experimental colour-based estimate is not a validated
+                disease-severity measurement. Lighting, shadows, natural leaf
+                colour and segmentation errors can affect the result.
+            </p>
+            <p>
+                Do not use this percentage to determine pesticide dosage.
+            </p>
+        </div>
+    </section>
+
+    <!-- LEAF SEGMENTATION AND DAMAGE VISUALISATIONS -->
+    {% if severity and severity.available and severity.mask_image %}
+    <section class="panel segmentation-panel">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">COMPUTER VISION</div>
+                <h2>
+                    {% if language == 'hi' %}
+                        पत्ती विभाजन पूर्वावलोकन
+                    {% elif language == 'te' %}
+                        ఆకు విభజన ప్రివ్యూ
+                    {% else %}
+                        Leaf Segmentation Preview
+                    {% endif %}
+                </h2>
+            </div>
+            <span class="status-label">Experimental</span>
+        </div>
+
+        <p class="section-description">
+            Compare the original photograph, binary mask and coloured overlay
+            to inspect which regions the algorithm classifies as foreground.
+        </p>
+
+        <div class="segmentation-grid">
+
+            <!-- 01: ORIGINAL IMAGE -->
+            <article class="segmentation-item">
+                <div class="image-number">01</div>
+                <h3>Original image</h3>
+
+                {% if original_data %}
+                <div class="image-frame">
+                    <img
+                        class="segmentation-image"
+                        src="data:image/jpeg;base64,{{ original_data }}"
+                        alt="Original uploaded plant image"
+                        loading="lazy"
+                    >
+                </div>
+                {% else %}
+                <div class="image-unavailable">
+                    Original image unavailable.
+                </div>
+                {% endif %}
+
+                <p class="image-caption">
+                    The photograph supplied for analysis.
+                </p>
+            </article>
+
+            <!-- 02: BINARY LEAF MASK -->
+            <article class="segmentation-item">
+                <div class="image-number">02</div>
+                <h3>Binary segmentation mask</h3>
+
+                <div class="image-frame mask-frame">
+                    <img
+                        class="segmentation-image mask-image"
+                        src="data:image/png;base64,{{ severity.mask_image }}"
+                        alt="Black and white foreground segmentation mask"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="legend-swatch white-swatch"></span>
+                        White: detected foreground
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-swatch black-swatch"></span>
+                        Black: excluded region
+                    </span>
+                </div>
+
+                <p class="image-caption">
+                    The mask used by the visible-discoloration estimator.
+                </p>
+            </article>
+
+            <!-- 03: LEAF SEGMENTATION OVERLAY -->
+            <article class="segmentation-item overlay-item">
+                <div class="image-number">03</div>
+                <h3>Segmentation overlay</h3>
+
+                {% if severity.overlay_image %}
+                <div class="image-frame">
+                    <img
+                        class="segmentation-image overlay-image"
+                        src="data:image/png;base64,{{ severity.overlay_image }}"
+                        alt="Original image with coloured foreground segmentation overlay"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="legend-swatch green-swatch"></span>
+                        Green: detected foreground
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-swatch yellow-swatch"></span>
+                        Yellow: estimated boundary
+                    </span>
+                </div>
+                {% else %}
+                <div class="image-unavailable">
+                    Overlay unavailable for this image.
+                </div>
+                {% endif %}
+
+                <p class="image-caption">
+                    The coloured region helps reveal background inclusion
+                    and missing leaf areas.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- NEW: POTENTIAL DAMAGE VISUALISATIONS -->
+        <div class="damage-preview">
+            <div class="section-eyebrow">EXPERIMENTAL COLOUR ANALYSIS</div>
+            <h3>
+                {% if language == 'hi' %}
+                    संभावित क्षतिग्रस्त क्षेत्र
+                {% elif language == 'te' %}
+                    సంభావ్య నష్టం ఉన్న ప్రాంతాలు
+                {% else %}
+                    Potential Damage Analysis
+                {% endif %}
+            </h3>
+
+            <p class="damage-preview-description">
+                These visualisations show leaf pixels flagged by the
+                experimental colour heuristic. Red indicates candidate
+                abnormal-colour regions; it does not confirm that those
+                regions are diseased.
+            </p>
+
+            <div class="damage-grid">
+
+                <!-- 04: DAMAGE MASK -->
+                <article class="damage-item">
+                    <div class="damage-number">04</div>
+                    <h4>Potential damage mask</h4>
+
+                    {% if severity.damage_mask_image %}
+                    <div class="damage-image-frame">
+                        <img
+                            class="damage-image"
+                            src="data:image/png;base64,{{ severity.damage_mask_image }}"
+                            alt="Binary mask of pixels flagged by the experimental colour heuristic"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="legend">
+                        <span class="legend-item">
+                            <span class="legend-swatch white-swatch"></span>
+                            White: flagged pixels
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-swatch black-swatch"></span>
+                            Black: other pixels
+                        </span>
+                    </div>
+
+                    <p class="damage-caption">
+                        A binary view of the candidate regions used in
+                        the experimental discoloration calculation.
+                    </p>
+                    {% else %}
+                    <div class="image-unavailable">
+                        Potential damage mask is unavailable.
+                    </div>
+                    {% endif %}
+                </article>
+
+                <!-- 05: DAMAGE OVERLAY -->
+                <article class="damage-item">
+                    <div class="damage-number">05</div>
+                    <h4>Potential damage overlay</h4>
+
+                    {% if severity.damage_overlay_image %}
+                    <div class="damage-image-frame">
+                        <img
+                            class="damage-image"
+                            src="data:image/png;base64,{{ severity.damage_overlay_image }}"
+                            alt="Original leaf image with red highlighting over potentially abnormal-colour regions"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="legend">
+                        <span class="legend-item">
+                            <span class="legend-swatch red-swatch"></span>
+                            Red: flagged colour regions
+                        </span>
+                    </div>
+
+                    <p class="damage-caption">
+                        Red highlights pixels flagged by the colour
+                        heuristic within the estimated leaf region.
+                    </p>
+                    {% else %}
+                    <div class="image-unavailable">
+                        Potential damage overlay is unavailable.
+                    </div>
+                    {% endif %}
+                </article>
+
+            </div>
+
+            <div class="damage-disclaimer">
+                <strong>How to interpret the damage overlay</strong>
+                <p>
+                    Yellow/brown, reddish and some dark pixels may be
+                    highlighted. Similar colours can also occur in healthy
+                    leaves, veins, shadows and image artefacts. Green
+                    segmentation and red damage highlighting are different
+                    algorithmic outputs; neither proves disease severity.
+                </p>
+            </div>
+        </div>
+
+        <div class="segmentation-method">
+            <span class="method-dot"></span>
+            <div>
+                <strong>Segmentation method</strong>
+                <p>{{ severity.method }}</p>
+            </div>
+        </div>
+
+        <div class="segmentation-warning">
+            <strong>How to interpret this preview</strong>
+            <p>
+                The detected foreground is an algorithmic estimate. It can
+                contain background pixels or exclude parts of the leaf.
+                Green highlighting shows the region selected by the
+                segmentation algorithm; red highlighting shows pixels
+                flagged by the separate colour heuristic.
+            </p>
+        </div>
+
+    </section>
+    {% endif %}
+
+    <!-- MULTILINGUAL AUDIO -->
+    <section class="panel voice-panel">
+        <h2>
+            <span aria-hidden="true">🔊</span>
+            {% if language == 'hi' %}
+                आवाज़ में परिणाम सुनें
+            {% elif language == 'te' %}
+                ఫలితాలను వాయిస్‌లో వినండి
+            {% else %}
+                Listen to Results
+            {% endif %}
+        </h2>
+
+        <p class="small">
+            {% if language == 'hi' %}
+                बीमारी के अनुमान और सुझाव सुनने के लिए Play दबाएँ।
+            {% elif language == 'te' %}
+                వ్యాధి అంచనా మరియు సూచనలను వినడానికి Play నొక్కండి.
+            {% else %}
+                Listen to the predicted condition and recommendations.
+            {% endif %}
+        </p>
+
+        <div class="voice-controls">
+            <button type="button" id="speakBtn">▶ Play</button>
+            <button type="button" id="pauseBtn">⏸ Pause / Resume</button>
+            <button type="button" id="stopBtn">■ Stop</button>
+        </div>
+
+        <p
+            id="voiceStatus"
+            class="small voice-status"
+            aria-live="polite"
+        ></p>
+
+        <audio id="speechAudio" preload="none" controls></audio>
+    </section>
+
+    <!-- DECISION SUPPORT -->
+    <section class="panel decision-panel">
+        <div class="section-eyebrow">FARMER GUIDANCE</div>
+
+        <h2>
+            {% if language == 'hi' %}
+                निर्णय सहायता
+            {% elif language == 'te' %}
+                నిర్ణయ సహాయం
+            {% else %}
+                Decision Support
+            {% endif %}
+        </h2>
+
+        <h3>{{ advice.title }}</h3>
+
+        <ul class="advice-list">
+            {% for item in advice["items"] %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="decision-disclaimer">
+            {{ ui.disclaimer }}
+        </div>
+    </section>
+
+    <!-- GRAD-CAM EXPLANATION -->
+    <section class="panel gradcam-panel">
+        <div class="section-eyebrow">MODEL EXPLAINABILITY</div>
+        <h2>{{ ui.heatmap }}</h2>
+
+        {% if gradcam_data %}
+        <div class="gradcam-frame">
+            <img
+                class="explanation"
+                src="data:image/jpeg;base64,{{ gradcam_data }}"
+                alt="Grad-CAM visualization highlighting image regions influencing the prediction"
+                loading="lazy"
+            >
+        </div>
+
+        <p class="small">{{ ui.heatmap_note }}</p>
+        {% else %}
+        <div class="image-unavailable">
+            {{ gradcam_error or "Explanation unavailable for this image." }}
+        </div>
+        {% endif %}
+
+        {% if original_data %}
+        <details class="original-details">
+            <summary>View uploaded image separately</summary>
+            <img
+                class="explanation original-explanation"
+                src="data:image/jpeg;base64,{{ original_data }}"
+                alt="Original uploaded plant image"
+                loading="lazy"
+            >
+        </details>
+        {% endif %}
+    </section>
+
+    {% endif %}
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <strong>AgriVision AI</strong>
+        <p>Explainable and multilingual plant-health screening prototype.</p>
+        <p class="small">
+            Predictions and colour estimates are experimental.
+            Consult an agricultural expert for diagnosis and treatment.
+        </p>
+    </footer>
+
+</main>
+
+<!-- AUDIO CONTROL SCRIPT -->
+{% if results %}
+<script>
+(() => {
+    "use strict";
+
+    const speakBtn = document.getElementById("speakBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const status = document.getElementById("voiceStatus");
+    const audio = document.getElementById("speechAudio");
+
+    if (!speakBtn || !pauseBtn || !stopBtn || !status || !audio) {
+        return;
+    }
+
+    const language = {{ language | tojson }};
+    const speechLanguagesData = {{ speech_languages | tojson }};
+    const className = {{ top.class_name | tojson }};
+    const score = {{ top.score | tojson }};
+
+    const speechLanguages = Array.isArray(speechLanguagesData)
+        ? speechLanguagesData
+        : Object.keys(speechLanguagesData || {});
+
+    let audioUrl = null;
+    let requestInProgress = false;
+
+    function setStatus(message) {
+        status.textContent = message;
+    }
+
+    function releaseAudioUrl() {
+        if (audioUrl) {
+            URL.revokeObjectURL(audioUrl);
+            audioUrl = null;
+        }
+    }
+
+    function resetAudio() {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        releaseAudioUrl();
+    }
+
+    if (!speechLanguages.includes(language)) {
+        speakBtn.disabled = true;
+        pauseBtn.disabled = true;
+        stopBtn.disabled = true;
+        setStatus("Audio playback is not enabled for this language.");
+        return;
+    }
+
+    speakBtn.addEventListener("click", async () => {
+        if (requestInProgress) {
+            return;
+        }
+
+        requestInProgress = true;
+        speakBtn.disabled = true;
+        setStatus("Generating audio. Please wait.");
+        resetAudio();
+
+        try {
+            const response = await fetch("/speech", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    class_name: className,
+                    language: language,
+                    score: score
+                })
+            });
+
+            if (!response.ok) {
+                let message = "Audio generation failed.";
+
+                try {
+                    const data = await response.json();
+                    if (data.detail) {
+                        message = data.detail;
+                    }
+                } catch (_) {
+                    // Keep the default error message.
+                }
+
+                throw new Error(message);
+            }
+
+            const blob = await response.blob();
+
+            if (!blob.size) {
+                throw new Error("The server returned an empty audio file.");
+            }
+
+            audioUrl = URL.createObjectURL(blob);
+            audio.src = audioUrl;
+
+            audio.onended = () => {
+                setStatus("Finished speaking.");
+            };
+
+            audio.onerror = () => {
+                setStatus("Audio playback failed.");
+            };
+
+            await audio.play();
+            setStatus("Playing audio.");
+
+        } catch (error) {
+            setStatus(error.message || "Audio playback failed.");
+        } finally {
+            requestInProgress = false;
+            speakBtn.disabled = false;
+        }
+    });
+
+    pauseBtn.addEventListener("click", async () => {
+        if (requestInProgress) {
+            return;
+        }
+
+        if (!audio.src) {
+            setStatus("Press Play to generate the audio first.");
+            return;
+        }
+
+        if (audio.paused) {
+            try {
+                await audio.play();
+                setStatus("Resumed.");
+            } catch (_) {
+                setStatus("Could not resume audio. Try Play again.");
+            }
+        } else {
+            audio.pause();
+            setStatus("Paused.");
+        }
+    });
+
+    stopBtn.addEventListener("click", () => {
+        audio.pause();
+
+        if (audio.src) {
+            audio.currentTime = 0;
+        }
+
+        setStatus("Playback stopped.");
+    });
+
+    window.addEventListener("pagehide", () => {
+        audio.pause();
+        releaseAudioUrl();
+    });
+})();
+</script>
+{% endif %}
+
+</body>
+</html>

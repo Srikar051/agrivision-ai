@@ -1,0 +1,11 @@
+{
+  "total": 300,
+  "duplicate_exclusions": 3,
+  "provisionally_retained": 297,
+  "excluded_ids": [
+    55,
+    87,
+    117
+  ],
+  "status": "provisional_not_frozen"
+}

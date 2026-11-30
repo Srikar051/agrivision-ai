@@ -1,0 +1,7 @@
+true/predicted,Potato_Early_Blight,Potato_Healthy,Potato_Late_Blight,Tomato_Early_Blight,Tomato_Healthy,Tomato_Late_Blight
+Potato_Early_Blight,200,0,0,0,0,0
+Potato_Healthy,0,28,0,0,0,0
+Potato_Late_Blight,0,0,196,0,0,4
+Tomato_Early_Blight,0,0,0,197,0,3
+Tomato_Healthy,0,0,0,1,318,0
+Tomato_Late_Blight,0,2,6,13,0,360

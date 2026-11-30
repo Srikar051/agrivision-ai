@@ -1,0 +1,17 @@
+{
+  "candidate_images": 300,
+  "existing_unique_phashes": 6789,
+  "phash_hash_size": 8,
+  "hamming_threshold": 8,
+  "internal_suspicious_pairs": 3,
+  "existing_suspicious_pairs": 0,
+  "total_suspicious_pairs": 3,
+  "flagged_candidate_ids": [
+    53,
+    85,
+    111
+  ],
+  "candidate_read_errors": [],
+  "existing_read_errors": [],
+  "interpretation": "Perceptual hash matches are candidates for manual review, not confirmed duplicates."
+}

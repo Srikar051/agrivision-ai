@@ -1,0 +1,41 @@
+AGRIVISION AI — MODEL COMPARISON REPORT
+=================================================================
+Validation dataset: C:\Users\ssand\Downloads\AgriVisionAI_Starter\AgriVisionAI\dataset_leafsafe\val
+Validation images: 1328
+Device: cpu
+
+OVERALL METRICS
+-----------------------------------------------------------------
+Metric                          Original    Leafsafe V1
+Accuracy                          0.9375         0.9910
+Macro precision                   0.9330         0.9921
+Macro recall                      0.9500         0.9920
+Macro F1                          0.9405         0.9920
+
+PER-CLASS F1 COMPARISON
+-----------------------------------------------------------------
+Class                              Original  Leafsafe V1
+Potato_Early_Blight                  0.9429       0.9975
+Potato_Healthy                       0.9655       1.0000
+Potato_Late_Blight                   0.9521       0.9950
+Tomato_Early_Blight                  0.8806       0.9727
+Tomato_Healthy                       0.9873       1.0000
+Tomato_Late_Blight                   0.9147       0.9869
+
+ORIGINAL CONFUSION MATRIX
+Rows = actual; columns = predicted
+[[190   0   0  10   0   0]
+ [  0  28   0   0   0   0]
+ [  0   1 189   6   0   4]
+ [  2   0   0 188   1   9]
+ [  0   0   0   0 312   7]
+ [ 11   1   8  23   0 338]]
+
+LEAFSAFE_V1 CONFUSION MATRIX
+Rows = actual; columns = predicted
+[[199   0   0   1   0   0]
+ [  0  28   0   0   0   0]
+ [  0   0 198   1   0   1]
+ [  0   0   0 196   0   4]
+ [  0   0   0   0 319   0]
+ [  0   0   0   5   0 376]]

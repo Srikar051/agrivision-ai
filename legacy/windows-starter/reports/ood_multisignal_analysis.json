@@ -1,0 +1,503 @@
+{
+  "experiment": "Multi-signal OOD diagnostic",
+  "model": "EfficientNet-B0",
+  "seed": 42,
+  "calibration_count": 664,
+  "heldout_count": 664,
+  "ood_count": 151,
+  "similarity_percentile": 20,
+  "confidence_percentiles": [
+    5,
+    10,
+    20
+  ],
+  "results": [
+    {
+      "rule": "similarity_only",
+      "supported_accepted": 533,
+      "supported_total": 664,
+      "supported_coverage_percent": 80.27,
+      "accepted_classifier_accuracy_percent": 96.44,
+      "ood_accepted": 12,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.95,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 90,
+          "total": 90,
+          "coverage_percent": 100.0
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 81,
+          "total": 97,
+          "coverage_percent": 83.51
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 152,
+          "total": 156,
+          "coverage_percent": 97.44
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 114,
+          "total": 203,
+          "coverage_percent": 56.16
+        }
+      },
+      "k": 5,
+      "similarity_threshold": 0.9337545037269592,
+      "knn_query_seconds": 0.2068
+    },
+    {
+      "rule": "similarity_plus_agreement",
+      "supported_accepted": 523,
+      "supported_total": 664,
+      "supported_coverage_percent": 78.77,
+      "accepted_classifier_accuracy_percent": 98.28,
+      "ood_accepted": 11,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.28,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 86,
+          "total": 90,
+          "coverage_percent": 95.56
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 79,
+          "total": 97,
+          "coverage_percent": 81.44
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 149,
+          "total": 156,
+          "coverage_percent": 95.51
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 113,
+          "total": 203,
+          "coverage_percent": 55.67
+        }
+      },
+      "k": 5,
+      "similarity_threshold": 0.9337545037269592,
+      "knn_query_seconds": 0.2068
+    },
+    {
+      "rule": "similarity_plus_confidence_p5",
+      "supported_accepted": 516,
+      "supported_total": 664,
+      "supported_coverage_percent": 77.71,
+      "accepted_classifier_accuracy_percent": 96.71,
+      "ood_accepted": 12,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.95,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 85,
+          "total": 90,
+          "coverage_percent": 94.44
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 81,
+          "total": 97,
+          "coverage_percent": 83.51
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 150,
+          "total": 156,
+          "coverage_percent": 96.15
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 104,
+          "total": 203,
+          "coverage_percent": 51.23
+        }
+      },
+      "k": 5,
+      "similarity_threshold": 0.9337545037269592,
+      "knn_query_seconds": 0.2068,
+      "confidence_threshold": 0.6195855140686035
+    },
+    {
+      "rule": "similarity_plus_confidence_p10",
+      "supported_accepted": 494,
+      "supported_total": 664,
+      "supported_coverage_percent": 74.4,
+      "accepted_classifier_accuracy_percent": 97.77,
+      "ood_accepted": 12,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.95,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 84,
+          "total": 90,
+          "coverage_percent": 93.33
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 80,
+          "total": 97,
+          "coverage_percent": 82.47
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 148,
+          "total": 156,
+          "coverage_percent": 94.87
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 86,
+          "total": 203,
+          "coverage_percent": 42.36
+        }
+      },
+      "k": 5,
+      "similarity_threshold": 0.9337545037269592,
+      "knn_query_seconds": 0.2068,
+      "confidence_threshold": 0.7131221294403076
+    },
+    {
+      "rule": "similarity_plus_confidence_p20",
+      "supported_accepted": 455,
+      "supported_total": 664,
+      "supported_coverage_percent": 68.52,
+      "accepted_classifier_accuracy_percent": 98.02,
+      "ood_accepted": 10,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 6.62,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 82,
+          "total": 90,
+          "coverage_percent": 91.11
+        },
+        "Potato_Healthy": {
+          "accepted": 9,
+          "total": 14,
+          "coverage_percent": 64.29
+        },
+        "Potato_Late_Blight": {
+          "accepted": 75,
+          "total": 97,
+          "coverage_percent": 77.32
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 147,
+          "total": 156,
+          "coverage_percent": 94.23
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 56,
+          "total": 203,
+          "coverage_percent": 27.59
+        }
+      },
+      "k": 5,
+      "similarity_threshold": 0.9337545037269592,
+      "knn_query_seconds": 0.2068,
+      "confidence_threshold": 0.8183618187904358
+    },
+    {
+      "rule": "similarity_only",
+      "supported_accepted": 528,
+      "supported_total": 664,
+      "supported_coverage_percent": 79.52,
+      "accepted_classifier_accuracy_percent": 96.59,
+      "ood_accepted": 11,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.28,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 90,
+          "total": 90,
+          "coverage_percent": 100.0
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 80,
+          "total": 97,
+          "coverage_percent": 82.47
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 152,
+          "total": 156,
+          "coverage_percent": 97.44
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 110,
+          "total": 203,
+          "coverage_percent": 54.19
+        }
+      },
+      "k": 10,
+      "similarity_threshold": 0.9287288188934326,
+      "knn_query_seconds": 0.1053
+    },
+    {
+      "rule": "similarity_plus_agreement",
+      "supported_accepted": 519,
+      "supported_total": 664,
+      "supported_coverage_percent": 78.16,
+      "accepted_classifier_accuracy_percent": 98.27,
+      "ood_accepted": 10,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 6.62,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 86,
+          "total": 90,
+          "coverage_percent": 95.56
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 79,
+          "total": 97,
+          "coverage_percent": 81.44
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 149,
+          "total": 156,
+          "coverage_percent": 95.51
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 109,
+          "total": 203,
+          "coverage_percent": 53.69
+        }
+      },
+      "k": 10,
+      "similarity_threshold": 0.9287288188934326,
+      "knn_query_seconds": 0.1053
+    },
+    {
+      "rule": "similarity_plus_confidence_p5",
+      "supported_accepted": 511,
+      "supported_total": 664,
+      "supported_coverage_percent": 76.96,
+      "accepted_classifier_accuracy_percent": 96.87,
+      "ood_accepted": 11,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.28,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 85,
+          "total": 90,
+          "coverage_percent": 94.44
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 80,
+          "total": 97,
+          "coverage_percent": 82.47
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 150,
+          "total": 156,
+          "coverage_percent": 96.15
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 100,
+          "total": 203,
+          "coverage_percent": 49.26
+        }
+      },
+      "k": 10,
+      "similarity_threshold": 0.9287288188934326,
+      "knn_query_seconds": 0.1053,
+      "confidence_threshold": 0.6195855140686035
+    },
+    {
+      "rule": "similarity_plus_confidence_p10",
+      "supported_accepted": 489,
+      "supported_total": 664,
+      "supported_coverage_percent": 73.64,
+      "accepted_classifier_accuracy_percent": 97.96,
+      "ood_accepted": 11,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 7.28,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 84,
+          "total": 90,
+          "coverage_percent": 93.33
+        },
+        "Potato_Healthy": {
+          "accepted": 10,
+          "total": 14,
+          "coverage_percent": 71.43
+        },
+        "Potato_Late_Blight": {
+          "accepted": 79,
+          "total": 97,
+          "coverage_percent": 81.44
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 148,
+          "total": 156,
+          "coverage_percent": 94.87
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 82,
+          "total": 203,
+          "coverage_percent": 40.39
+        }
+      },
+      "k": 10,
+      "similarity_threshold": 0.9287288188934326,
+      "knn_query_seconds": 0.1053,
+      "confidence_threshold": 0.7131221294403076
+    },
+    {
+      "rule": "similarity_plus_confidence_p20",
+      "supported_accepted": 450,
+      "supported_total": 664,
+      "supported_coverage_percent": 67.77,
+      "accepted_classifier_accuracy_percent": 98.0,
+      "ood_accepted": 10,
+      "ood_total": 151,
+      "ood_false_acceptance_percent": 6.62,
+      "per_class_coverage": {
+        "Potato_Early_Blight": {
+          "accepted": 82,
+          "total": 90,
+          "coverage_percent": 91.11
+        },
+        "Potato_Healthy": {
+          "accepted": 9,
+          "total": 14,
+          "coverage_percent": 64.29
+        },
+        "Potato_Late_Blight": {
+          "accepted": 75,
+          "total": 97,
+          "coverage_percent": 77.32
+        },
+        "Tomato_Early_Blight": {
+          "accepted": 86,
+          "total": 104,
+          "coverage_percent": 82.69
+        },
+        "Tomato_Healthy": {
+          "accepted": 147,
+          "total": 156,
+          "coverage_percent": 94.23
+        },
+        "Tomato_Late_Blight": {
+          "accepted": 51,
+          "total": 203,
+          "coverage_percent": 25.12
+        }
+      },
+      "k": 10,
+      "similarity_threshold": 0.9287288188934326,
+      "knn_query_seconds": 0.1053,
+      "confidence_threshold": 0.8183618187904358
+    }
+  ],
+  "ood_failure_overlap": {
+    "accepted_by_both": [
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Apple_leaf\\a60ba0357425_20180511_091133-24l1vhg-e1526047988236.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Apple_leaf\\f24a99f46a09_20180511_090912-14gtw8a-e1526047952754.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Apple_rust_leaf\\6be815a43eb9_2011-011.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Apple_rust_leaf\\9b73196dac29_9343310-small.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Bell_pepper_leaf\\0a2009976d89_IMG_1629.JPG_1507122477.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Bell_pepper_leaf_spot\\33c80efe0f58_Bacterial-spot-pepper2.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Bell_pepper_leaf_spot\\57933a988ed9_000.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Corn_Gray_leaf_spot\\5d329c8e4d63_IMG_42231.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Raspberry_leaf\\5f090f6262c7_depositphotos_1323551-stock-photo-raspberry-leaves.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\grape_leaf_black_rot\\0dd3764b03f1_5-29black-rot-chardRR.jpg",
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\grape_leaf_black_rot\\f0eb6cbed60d_grape_F15a.jpg"
+    ],
+    "only_k5": [
+      "C:\\Users\\ssand\\Downloads\\AgriVisionAI_Starter\\AgriVisionAI\\datasets\\external\\PlantDoc-Extracted\\unsupported_crops\\Bell_pepper_leaf_spot\\8d0133192380_pepper-spot.jpg"
+    ],
+    "only_k10": []
+  },
+  "feature_extraction_seconds": {
+    "train": 92.55346740002278,
+    "validation": 24.814054700022098,
+    "ood": 7.757406599994283
+  },
+  "limitations": [
+    "PlantDoc is a small exploratory OOD sample.",
+    "The same OOD sample was used in earlier analyses.",
+    "No independent external test set is used.",
+    "Leaf-map fallback identifiers do not guarantee physical-leaf independence.",
+    "These results are not production safety validation."
+  ]
+}

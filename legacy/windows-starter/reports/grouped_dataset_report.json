@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "validation_ratio_target": 0.2,
+  "source_images": 6652,
+  "exact_duplicates_removed": 14,
+  "unique_images": 6638,
+  "shared_leaf_groups": 0,
+  "classes": {
+    "Potato_Early_Blight": {
+      "leaf_groups": 1000,
+      "validation_leaf_groups": 200,
+      "train_images": 800,
+      "val_images": 200
+    },
+    "Potato_Healthy": {
+      "leaf_groups": 152,
+      "validation_leaf_groups": 30,
+      "train_images": 122,
+      "val_images": 30
+    },
+    "Potato_Late_Blight": {
+      "leaf_groups": 1000,
+      "validation_leaf_groups": 200,
+      "train_images": 800,
+      "val_images": 200
+    },
+    "Tomato_Early_Blight": {
+      "leaf_groups": 1000,
+      "validation_leaf_groups": 200,
+      "train_images": 800,
+      "val_images": 200
+    },
+    "Tomato_Healthy": {
+      "leaf_groups": 1585,
+      "validation_leaf_groups": 317,
+      "train_images": 1268,
+      "val_images": 317
+    },
+    "Tomato_Late_Blight": {
+      "leaf_groups": 1901,
+      "validation_leaf_groups": 380,
+      "train_images": 1521,
+      "val_images": 380
+    }
+  }
+}

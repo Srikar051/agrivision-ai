@@ -1,0 +1,116 @@
+category,images,classification
+apple black rot,83,candidate_unsupported_crop
+apple mosaic virus,89,candidate_unsupported_crop
+apple rust,139,candidate_unsupported_crop
+apple scab,258,candidate_unsupported_crop
+banana anthracnose,71,candidate_unsupported_crop
+banana black leaf streak,167,candidate_unsupported_crop
+banana bunchy top,157,candidate_unsupported_crop
+banana cigar end rot,60,candidate_unsupported_crop
+banana cordana leaf spot,55,candidate_unsupported_crop
+banana panama disease,63,candidate_unsupported_crop
+basil downy mildew,63,candidate_unsupported_crop
+bean halo blight,56,candidate_unsupported_crop
+bean mosaic virus,58,candidate_unsupported_crop
+bean rust,115,candidate_unsupported_crop
+bell pepper bacterial spot,76,candidate_unsupported_crop
+bell pepper blossom end rot,112,candidate_unsupported_crop
+bell pepper frogeye leaf spot,31,candidate_unsupported_crop
+bell pepper powdery mildew,28,candidate_unsupported_crop
+blueberry anthracnose,42,candidate_unsupported_crop
+blueberry botrytis blight,36,candidate_unsupported_crop
+blueberry mummy berry,47,candidate_unsupported_crop
+blueberry rust,44,candidate_unsupported_crop
+blueberry scorch,43,candidate_unsupported_crop
+broccoli alternaria leaf spot,65,candidate_unsupported_crop
+broccoli downy mildew,29,candidate_unsupported_crop
+broccoli ring spot,16,candidate_unsupported_crop
+cabbage alternaria leaf spot,63,candidate_unsupported_crop
+cabbage black rot,131,candidate_unsupported_crop
+cabbage downy mildew,84,candidate_unsupported_crop
+carrot alternaria leaf blight,60,candidate_unsupported_crop
+carrot cavity spot,72,candidate_unsupported_crop
+carrot cercospora leaf blight,19,candidate_unsupported_crop
+cauliflower alternaria leaf spot,54,candidate_unsupported_crop
+cauliflower bacterial soft rot,36,candidate_unsupported_crop
+celery anthracnose,29,candidate_unsupported_crop
+celery early blight,36,candidate_unsupported_crop
+cherry leaf spot,107,candidate_unsupported_crop
+cherry powdery mildew,33,candidate_unsupported_crop
+citrus canker,390,candidate_unsupported_crop
+citrus greening disease,133,candidate_unsupported_crop
+coffee berry blotch,118,candidate_unsupported_crop
+coffee black rot,7,candidate_unsupported_crop
+coffee brown eye spot,20,candidate_unsupported_crop
+coffee leaf rust,159,candidate_unsupported_crop
+corn gray leaf spot,107,candidate_unsupported_crop
+corn northern leaf blight,130,candidate_unsupported_crop
+corn rust,177,candidate_unsupported_crop
+corn smut,202,candidate_unsupported_crop
+cucumber angular leaf spot,182,candidate_unsupported_crop
+cucumber bacterial wilt,108,candidate_unsupported_crop
+cucumber powdery mildew,189,candidate_unsupported_crop
+eggplant cercospora leaf spot,60,candidate_unsupported_crop
+eggplant phomopsis fruit rot,46,candidate_unsupported_crop
+eggplant phytophthora blight,33,candidate_unsupported_crop
+garlic leaf blight,92,candidate_unsupported_crop
+garlic rust,106,candidate_unsupported_crop
+ginger leaf spot,25,candidate_unsupported_crop
+ginger sheath blight,68,candidate_unsupported_crop
+grape black rot,122,candidate_unsupported_crop
+grape downy mildew,281,candidate_unsupported_crop
+grape leaf spot,91,candidate_unsupported_crop
+grapevine leafroll disease,71,candidate_unsupported_crop
+lettuce downy mildew,84,candidate_unsupported_crop
+lettuce mosaic virus,39,candidate_unsupported_crop
+maple tar spot,114,candidate_unsupported_crop
+peach anthracnose,13,candidate_unsupported_crop
+peach brown rot,173,candidate_unsupported_crop
+peach leaf curl,182,candidate_unsupported_crop
+peach rust,8,candidate_unsupported_crop
+peach scab,78,candidate_unsupported_crop
+plum bacterial spot,16,candidate_unsupported_crop
+plum brown rot,81,candidate_unsupported_crop
+plum pocket disease,57,candidate_unsupported_crop
+plum pox virus,33,candidate_unsupported_crop
+plum rust,34,candidate_unsupported_crop
+potato early blight,126,excluded_supported_crop
+potato late blight,117,excluded_supported_crop
+raspberry fire blight,34,candidate_unsupported_crop
+raspberry gray mold,40,candidate_unsupported_crop
+raspberry leaf spot,19,candidate_unsupported_crop
+raspberry yellow rust,37,candidate_unsupported_crop
+rice blast,83,candidate_unsupported_crop
+rice sheath blight,76,candidate_unsupported_crop
+soybean bacterial blight,91,candidate_unsupported_crop
+soybean brown spot,71,candidate_unsupported_crop
+soybean downy mildew,153,candidate_unsupported_crop
+soybean frog eye leaf spot,238,candidate_unsupported_crop
+soybean mosaic,117,candidate_unsupported_crop
+soybean rust,118,candidate_unsupported_crop
+squash powdery mildew,182,candidate_unsupported_crop
+strawberry anthracnose,58,candidate_unsupported_crop
+strawberry leaf scorch,39,candidate_unsupported_crop
+tobacco blue mold,60,candidate_unsupported_crop
+tobacco brown spot,66,candidate_unsupported_crop
+tobacco frogeye leaf spot,28,candidate_unsupported_crop
+tobacco mosaic virus,41,candidate_unsupported_crop
+tomato bacterial leaf spot,110,excluded_supported_crop
+tomato early blight,187,excluded_supported_crop
+tomato late blight,163,excluded_supported_crop
+tomato leaf mold,156,excluded_supported_crop
+tomato mosaic virus,63,excluded_supported_crop
+tomato septoria leaf spot,130,excluded_supported_crop
+tomato yellow leaf curl virus,93,excluded_supported_crop
+wheat bacterial leaf streak (black chaff),117,candidate_unsupported_crop
+wheat head scab,319,candidate_unsupported_crop
+wheat leaf rust,132,candidate_unsupported_crop
+wheat loose smut,215,candidate_unsupported_crop
+wheat powdery mildew,271,candidate_unsupported_crop
+wheat septoria blotch,232,candidate_unsupported_crop
+wheat stem rust,148,candidate_unsupported_crop
+wheat stripe rust,358,candidate_unsupported_crop
+zucchini bacterial wilt,81,candidate_unsupported_crop
+zucchini downy mildew,45,candidate_unsupported_crop
+zucchini powdery mildew,223,candidate_unsupported_crop
+zucchini yellow mosaic virus,95,candidate_unsupported_crop
