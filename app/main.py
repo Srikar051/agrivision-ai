@@ -551,6 +551,13 @@ async def predict(
         low_confidence=low_confidence,
         advice=advice,
         severity=severity,
+        leaf_previews=(
+            {key: experimental_severity.get(key) for key in (
+                "mask_image", "overlay_image", "damage_mask_image", "damage_overlay_image", "method",
+            )}
+            if isinstance(experimental_severity, dict) and experimental_severity.get("available")
+            else {}
+        ),
         original_data=original_data,
         gradcam_data=gradcam_data,
         gradcam_error=gradcam_error,

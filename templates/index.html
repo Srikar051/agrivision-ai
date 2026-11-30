@@ -376,6 +376,9 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
             field("ask").dataset.followupContext = guidance?.followup_context || "";
             const prediction = pest ? guidance?.class_name
                 : result.prediction?.top_predictions?.[0]?.class_name;
+            window.avShowFarmerNextSteps?.(prediction, guidance);
+            window.avRenderFieldRecord?.({pest, result, prediction, guidance, region: field("region").value});
+            window.avShowLeafDamage?.(pest, body.get("file"));
             const finding = prediction
                 ? (pest ? "Pest finding: " : "Disease finding: ") + prediction.replaceAll("___", " — ").replaceAll("_", " ")
                     + (result.prediction?.crop_hint ? " (crop supplied)" : "")
@@ -599,8 +602,8 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
     </section>
 
     <!-- LEAF SEGMENTATION AND DAMAGE VISUALISATIONS -->
-    {% if severity and severity.available and severity.mask_image %}
-    <section class="panel segmentation-panel">
+    {% if leaf_previews and leaf_previews.mask_image %}
+    <section class="panel segmentation-panel" id="av-legacy-leaf-previews">
 
         <div class="section-heading">
             <div>
@@ -658,7 +661,7 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
                 <div class="image-frame mask-frame">
                     <img
                         class="segmentation-image mask-image"
-                        src="data:image/png;base64,{{ severity.mask_image }}"
+                        src="data:image/png;base64,{{ leaf_previews.mask_image }}"
                         alt="Black and white foreground segmentation mask"
                         loading="lazy"
                     >
@@ -685,11 +688,11 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
                 <div class="image-number">03</div>
                 <h3>Segmentation overlay</h3>
 
-                {% if severity.overlay_image %}
+                {% if leaf_previews.overlay_image %}
                 <div class="image-frame">
                     <img
                         class="segmentation-image overlay-image"
-                        src="data:image/png;base64,{{ severity.overlay_image }}"
+                        src="data:image/png;base64,{{ leaf_previews.overlay_image }}"
                         alt="Original image with coloured foreground segmentation overlay"
                         loading="lazy"
                     >
@@ -746,11 +749,11 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
                     <div class="damage-number">04</div>
                     <h4>Potential damage mask</h4>
 
-                    {% if severity.damage_mask_image %}
+                    {% if leaf_previews.damage_mask_image %}
                     <div class="damage-image-frame">
                         <img
                             class="damage-image"
-                            src="data:image/png;base64,{{ severity.damage_mask_image }}"
+                            src="data:image/png;base64,{{ leaf_previews.damage_mask_image }}"
                             alt="Binary mask of pixels flagged by the experimental colour heuristic"
                             loading="lazy"
                         >
@@ -783,11 +786,11 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
                     <div class="damage-number">05</div>
                     <h4>Potential damage overlay</h4>
 
-                    {% if severity.damage_overlay_image %}
+                    {% if leaf_previews.damage_overlay_image %}
                     <div class="damage-image-frame">
                         <img
                             class="damage-image"
-                            src="data:image/png;base64,{{ severity.damage_overlay_image }}"
+                            src="data:image/png;base64,{{ leaf_previews.damage_overlay_image }}"
                             alt="Original leaf image with red highlighting over potentially abnormal-colour regions"
                             loading="lazy"
                         >
@@ -829,7 +832,7 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
             <span class="method-dot"></span>
             <div>
                 <strong>Segmentation method</strong>
-                <p>{{ severity.method }}</p>
+                <p>{{ leaf_previews.method }}</p>
             </div>
         </div>
 
@@ -1596,6 +1599,406 @@ button.av-screening-advanced:hover, button.av-screening-advanced:focus-visible {
         }
         document.documentElement.dataset.avScreeningUi = "ready";
     }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
+    else setup();
+})();
+</script>
+
+<script id="av-farmer-next-steps-v1">
+(() => {
+    const cases = {"Potato___Early_blight": {"title": "Potato early blight", "source_title": "University of Minnesota Extension — Early blight in potato", "source_url": "https://smfarm.cfans.umn.edu/pests-and-diseases/pests-crop-specific-information/potatoes", "check": {"en": "Inspect lower leaves on affected and nearby plants. Look for brown spots with circular rings. Note whether similar spots are appearing on younger leaves.", "te": "లక్షణాలున్న మొక్కలు, వాటి పక్కనున్న మొక్కల కింది ఆకులను చూడండి. గుండ్రటి వలయాలు ఉన్న గోధుమ మచ్చలను గమనించండి. లేత ఆకులపై కూడా ఇలాంటి మచ్చలు వస్తున్నాయో నమోదు చేయండి.", "hi": "प्रभावित और पास के पौधों की निचली पत्तियाँ देखें। गोल छल्लों वाले भूरे धब्बे खोजें। नई पत्तियों पर भी ऐसे धब्बे दिख रहे हैं या नहीं, लिखें।"}}, "Corn___Cercospora_leaf_spot Gray_leaf_spot": {"title": "Maize gray leaf spot", "source_title": "University of Minnesota Extension — Gray leaf spot on corn", "source_url": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn", "check": {"en": "Hold a spotted maize leaf up to the light. Check whether the gray-brown spots are rectangular with straight sides bounded by the veins. Look for the same pattern on several plants.", "te": "మచ్చలున్న మొక్కజొన్న ఆకును వెలుతురుకు ఎదురుగా పట్టుకోండి. బూడిద-గోధుమ మచ్చలు దీర్ఘచతురస్రంగా ఉండి ఆకు నరాల వద్ద ఆగుతున్నాయో చూడండి. ఇతర మొక్కల్లోనూ ఇదే ఆకారం ఉందో గమనించండి.", "hi": "मक्के की धब्बेदार पत्ती रोशनी की ओर उठाएँ। देखें कि धूसर-भूरे धब्बे आयताकार हैं और उनके सीधे किनारे नसों पर रुकते हैं। कई पौधों में यही लक्षण देखें।"}}, "Grape___Black_rot": {"title": "Grape black rot", "source_title": "Penn State Extension — Grape black rot", "source_url": "https://extension.psu.edu/grape-disease-black-rot", "check": {"en": "Check leaves for round brown spots with tiny black dots. Inspect several grape clusters and the ground below for shriveled, hard black berries.", "te": "ఆకులపై చిన్న నల్ల చుక్కలున్న గుండ్రటి గోధుమ మచ్చలను చూడండి. కొన్ని ద్రాక్ష గుత్తుల్లో, వాటి కింది నేలపై ముడుచుకుని గట్టిపడిన నల్ల గింజలు ఉన్నాయో పరిశీలించండి.", "hi": "पत्तियों पर छोटे काले बिंदुओं वाले गोल भूरे धब्बे देखें। कई अंगूर के गुच्छों और नीचे की जमीन पर सिकुड़े, सख्त काले फल खोजें।"}}, "Squash___Powdery_mildew": {"title": "Squash powdery mildew", "source_title": "University of Minnesota Extension — Powdery mildew of cucurbits", "source_url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits", "check": {"en": "Check both sides of older squash leaves in several parts of the plot. Look for white powdery patches and note how many plants show them.", "te": "పొలంలో పలు చోట్ల గుమ్మడి మొక్కల పాత ఆకులను రెండు వైపులా చూడండి. తెల్లటి పొడిలాంటి మచ్చలను చూసి, ఎన్ని మొక్కల్లో కనిపిస్తున్నాయో నమోదు చేయండి.", "hi": "खेत में कई जगह कद्दू की पुरानी पत्तियों के दोनों तरफ देखें। सफेद चूर्ण जैसे धब्बे खोजें और लिखें कि कितने पौधों में दिखते हैं।"}}, "Tomato___Early_blight": {"title": "Tomato early blight", "source_title": "University of Minnesota Extension — Early blight", "source_url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato", "check": {"en": "Inspect lower leaves on affected and nearby plants. Look for brown spots with circular rings. Note whether similar spots are appearing on younger leaves.", "te": "లక్షణాలున్న మొక్కలు, వాటి పక్కనున్న మొక్కల కింది ఆకులను చూడండి. గుండ్రటి వలయాలు ఉన్న గోధుమ మచ్చలను గమనించండి. లేత ఆకులపై కూడా ఇలాంటి మచ్చలు వస్తున్నాయో నమోదు చేయండి.", "hi": "प्रभावित और पास के पौधों की निचली पत्तियाँ देखें। गोल छल्लों वाले भूरे धब्बे खोजें। नई पत्तियों पर भी ऐसे धब्बे दिख रहे हैं या नहीं, लिखें।"}}, "Tomato___Late_blight": {"title": "Tomato late blight", "source_title": "University of Minnesota Extension — Tomato symptom guide", "source_url": "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/stemsspots.html", "check": {"en": "Look for irregular patches that look water-soaked before turning brown. Check the stems and nearby plants for similar damage. If the patches are spreading quickly, seek local agricultural advice promptly.", "te": "నీటితో తడిసినట్టు కనిపించి తర్వాత గోధుమ రంగులోకి మారే అసమాన మచ్చలను చూడండి. కాండాలు, పక్కనున్న మొక్కల్లోనూ ఇలాంటి లక్షణాలు ఉన్నాయో చూడండి. మచ్చలు వేగంగా వ్యాపిస్తే త్వరగా స్థానిక వ్యవసాయ సలహా తీసుకోండి.", "hi": "पानी में भीगे जैसे अनियमित धब्बे देखें जो बाद में भूरे हो जाते हैं। तनों और पास के पौधों पर भी ऐसे लक्षण देखें। धब्बे तेजी से फैल रहे हों तो जल्द स्थानीय कृषि सलाह लें।"}}};
+    const generic = {"en": "Check several affected and nearby healthy plants. Note when the problem began, which parts show symptoms, and how many plants are affected. Mark the area and compare it on your next visit.", "te": "లక్షణాలున్న మొక్కలను, పక్కనున్న ఆరోగ్యంగా ఉన్న మొక్కలను పరిశీలించండి. సమస్య ఎప్పుడు మొదలైంది, ఏ భాగాల్లో కనిపిస్తోంది, ఎన్ని మొక్కలు ప్రభావితమయ్యాయో నమోదు చేయండి. ఆ ప్రాంతాన్ని గుర్తు పెట్టి తర్వాత మళ్లీ పోల్చండి.", "hi": "कई प्रभावित और पास के स्वस्थ पौधे देखें। समस्या कब शुरू हुई, लक्षण किस हिस्से पर हैं और कितने पौधे प्रभावित हैं, लिखें। उस जगह को चिन्हित करें और अगली बार तुलना करें।"};
+    const choose = () => {
+        const label = [...document.querySelectorAll("label")]
+            .filter(node => node.textContent.trim() === "Advisory language").at(-1);
+        return label?.control || label?.nextElementSibling;
+    };
+    function addSource(record) {
+        const source = document.createElement("a");
+        source.href = record.source_url;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = record.source_title;
+        panel.append(source);
+    }
+    let finding;
+    let panel;
+
+    function render() {
+        if (!panel || !finding) return;
+        const {prediction, guidance} = finding;
+        panel.replaceChildren();
+        const language = choose()?.value || "en";
+        const record = Object.hasOwn(cases, prediction) ? cases[prediction] : null;
+        if (guidance?.record || prediction?.endsWith("___healthy")) {
+            panel.hidden = true;
+            const actions = guidance?.record?.actions;
+            if (record && actions?.length && actions.some(action => !action[language])
+                    && actions.every(action => action.en)) {
+                const title = document.createElement("h3");
+                title.textContent = "Management plan in English";
+                const scope = document.createElement("p");
+                scope.textContent = "This extension guidance comes from outside India. Check local applicability.";
+                const list = document.createElement("ol");
+                for (const action of actions) {
+                    const step = document.createElement("li");
+                    step.textContent = action.en;
+                    list.append(step);
+                }
+                panel.append(title, scope, list);
+                addSource(record);
+                panel.hidden = false;
+            }
+            return;
+        }
+        const localized = record?.check || generic;
+        const actual = Object.hasOwn(localized, language) ? language : "en";
+        const title = document.createElement("h3");
+        title.textContent = {en: "What you can check now", te: "ఇప్పుడు చూడాల్సినవి",
+            hi: "अभी क्या जाँचें"}[actual];
+        const detail = document.createElement("p");
+        detail.textContent = localized[actual];
+        detail.lang = actual;
+        detail.dir = "auto";
+        panel.append(title, detail);
+        if (record) addSource(record);
+        if (actual !== language) {
+            const notice = document.createElement("p");
+            notice.textContent = "Field checks are available in English for this language selection.";
+            panel.append(notice);
+        }
+        panel.hidden = false;
+    }
+
+    function setup() {
+        const run = document.querySelector(".av-screening-submit") ||
+            [...document.querySelectorAll("button")].find(button =>
+                /^(Analyze photo|Analyze and show advice)$/.test(button.textContent.trim()));
+        if (!run) return;
+        panel = document.createElement("section");
+        panel.setAttribute("aria-live", "polite");
+        panel.hidden = true;
+        run.after(panel);
+        const reviewLabel = [...document.querySelectorAll("label")].find(label =>
+            label.textContent.trim() === "Diagnosis already confirmed by an agricultural adviser");
+        const review = reviewLabel?.control || reviewLabel?.nextElementSibling;
+        if (review?.tagName === "SELECT") {
+            for (const [key, record] of Object.entries(cases)) {
+                if (![...review.options].some(option => option.value === key)) {
+                    review.add(new Option(record.title, key));
+                }
+            }
+        }
+        const clear = () => { finding = undefined; panel.hidden = true; };
+        run.addEventListener("click", clear);
+        document.addEventListener("change", event => {
+            if (event.target.matches('input[type="file"], input[name="av-screening-choice"]')) clear();
+            else if (event.target === choose()) render();
+        });
+    }
+    window.avShowFarmerNextSteps = (prediction, guidance) => {
+        finding = {prediction, guidance};
+        render();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
+    else setup();
+})();
+</script>
+
+<style>
+.av-field-record { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid #cbd9cc; border-radius: 12px; }
+.av-field-record summary { cursor: pointer; font-weight: 700; color: #173a29; }
+.av-field-record label { display: block; margin-top: .75rem; }
+.av-field-record .av-field-counts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.av-field-record button { margin-top: .85rem; }
+.av-field-record[hidden] { display: none !important; }
+</style>
+<script id="av-field-record-v1">
+(() => {
+    let recordPanel, current, notice, fields;
+    let pestCropInput;
+
+    function reset() {
+        current = null;
+        if (!recordPanel) return;
+        recordPanel.hidden = true;
+        recordPanel.open = false;
+        Object.values(fields).forEach(input => { input.value = ""; });
+        notice.textContent = "";
+    }
+
+    function textField(labelText, tag, options = {}) {
+        const label = document.createElement("label");
+        label.append(document.createTextNode(labelText));
+        const input = document.createElement(tag);
+        Object.assign(input, options);
+        label.append(input);
+        return [label, input];
+    }
+
+    function count(value) {
+        if (value === "") return null;
+        const number = Number(value);
+        return Number.isSafeInteger(number) && number >= 0 && number <= 10000000 ? number : NaN;
+    }
+
+    function download() {
+        if (!current) return;
+        const inspected = count(fields.inspected.value);
+        const affected = count(fields.affected.value);
+        if (Number.isNaN(inspected) || Number.isNaN(affected)
+                || (inspected !== null && affected !== null && affected > inspected)) {
+            notice.textContent = "Enter valid plant counts. Affected plants cannot exceed plants checked.";
+            return;
+        }
+        const observations = {
+            first_observed: fields.began.value || null,
+            plants_checked: inspected,
+            plants_affected: affected,
+            notes: (fields.notes.value || "").trim() || null,
+        };
+        const readable = value => value ?? "Not recorded";
+        const finding = current.model_finding?.replaceAll("___", " — ").replaceAll("_", " ");
+        const summary = [
+            "AgriVision AI field record",
+            "Recorded: " + new Date().toLocaleString(),
+            "Screening: " + current.screening_type,
+            "Crop supplied: " + readable(current.crop_supplied),
+            "Region: " + readable(current.region),
+            "Model finding for review: " + readable(finding),
+            "Advisory status: " + readable(current.guidance_status?.replaceAll("_", " ")),
+            "Severity status: " + readable(current.severity_status.replaceAll("_", " ")),
+            "",
+            "Farmer observations",
+            "Symptoms first observed: " + readable(observations.first_observed),
+            "Plants checked: " + readable(observations.plants_checked),
+            "Plants showing symptoms: " + readable(observations.plants_affected),
+            "Field notes: " + readable(observations.notes),
+            "",
+            "Advisory source: " + readable(current.reference?.title),
+            ...(current.reference?.url ? [current.reference.url] : []),
+        ].join("\n");
+        const blob = new Blob([summary + "\n"], {type: "text/plain;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "agrivision-field-record.txt";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        notice.textContent = "Field record downloaded. You can share it with your agriculture adviser.";
+    }
+
+    function setup() {
+        const run = document.querySelector(".av-screening-submit") ||
+            [...document.querySelectorAll("button")].find(button =>
+                /^(Analyze photo|Analyze and show advice)$/.test(button.textContent.trim()));
+        if (!run) return;
+        const cropLabel = [...document.querySelectorAll("label")].find(label =>
+            label.textContent.trim() === "Crop for pest advice");
+        pestCropInput = cropLabel?.control || cropLabel?.nextElementSibling;
+        recordPanel = document.createElement("details");
+        recordPanel.className = "av-field-record";
+        recordPanel.hidden = true;
+        const summary = document.createElement("summary");
+        summary.textContent = "Log field observations and save for an adviser";
+        const help = document.createElement("p");
+        help.textContent = "Check plants across the field. Record what you see and compare it on your next visit.";
+        const [beganLabel, began] = textField("When did symptoms start?", "input", {type:"date"});
+        const limit = {type:"number", min:"0", max:"10000000", step:"1"};
+        const [inspectedLabel, inspected] = textField("Plants checked", "input", limit);
+        const [affectedLabel, affected] = textField("Plants showing symptoms", "input", limit);
+        const counts = document.createElement("div");
+        counts.className = "av-field-counts";
+        counts.append(inspectedLabel, affectedLabel);
+        const [notesLabel, notes] = textField("Field notes", "textarea", {
+            maxLength: 1200, rows: 3,
+            placeholder: "Crop stage, whether symptoms are spreading, recent rain or irrigation, and recent fertilizer use."
+        });
+        fields = {began, inspected, affected, notes};
+        const save = document.createElement("button");
+        save.type = "button";
+        save.textContent = "Download field record";
+        save.addEventListener("click", download);
+        notice = document.createElement("p");
+        notice.setAttribute("role", "status");
+        recordPanel.append(summary, help, beganLabel, counts, notesLabel, save, notice);
+        run.after(recordPanel);
+        run.addEventListener("click", reset);
+        document.addEventListener("change", event => {
+            if (event.target.matches('input[type="file"], input[name="av-screening-choice"]')
+                    || event.target === pestCropInput || event.target.id === "av-disease-crop-hint") reset();
+        });
+    }
+
+    window.avRenderFieldRecord = ({pest, result, prediction, guidance, region}) => {
+        if (!recordPanel) return;
+        const reference = guidance?.record;
+        current = {
+            screening_type: pest ? "pest" : "disease",
+            crop_supplied: (pest ? pestCropInput?.value?.trim() : result.prediction?.crop_hint) || null,
+            region: region || null,
+            model_finding: prediction || null,
+            guidance_status: guidance?.status || null,
+            severity_status: guidance?.severity_status || "not_assessed",
+            reference: reference ? {
+                title: reference.source_title || null,
+                url: reference.source_url || null,
+            } : null,
+        };
+        recordPanel.hidden = false;
+    };
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
+    else setup();
+})();
+</script>
+
+<style>
+.av-leaf-damage { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid #cad9cc; border-radius: 12px; }
+.av-leaf-damage[hidden] { display: none !important; }
+.av-leaf-damage summary { cursor: pointer; font-weight: 700; color: #173a29; }
+.av-leaf-damage .av-leaf-toolbar { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .8rem 0; }
+.av-leaf-damage .av-leaf-toolbar label { margin: 0; width: auto; cursor: pointer; }
+.av-leaf-damage .av-leaf-toolbar input { width: auto; display: inline; margin: 0 .2rem 0 0; }
+.av-leaf-damage .av-leaf-toolbar button { width: auto; margin: 0; }
+.av-leaf-damage .av-leaf-frame { position: relative; width: min(100%, 34rem); }
+.av-leaf-damage img { width: 100%; display: block; height: auto; }
+.av-leaf-damage .av-leaf-grid { position: absolute; inset: 0; display: grid; }
+.av-leaf-damage .av-leaf-point { display: grid; place-items: center; min-width: 0; width: 100%;
+    height: 100%; margin: 0; padding: 0; background: transparent;
+    box-shadow: none; border: 0; border-radius: 0; cursor: pointer; }
+.av-leaf-damage .av-leaf-point::after { content: ""; width: .42rem; height: .42rem; border: 1px solid #26392e;
+    background: white; border-radius: 50%; box-shadow: 0 0 0 1px #fff; }
+.av-leaf-damage .av-leaf-point[data-mark="unaffected"]::after { background: #227347; border-color: #fff; }
+.av-leaf-damage .av-leaf-point[data-mark="affected"]::after { background: #c9552c; border-color: #fff; border-radius: 0; }
+.av-leaf-damage .av-leaf-point:focus-visible { outline: 2px solid #175f98; outline-offset: -2px; z-index: 1; }
+.av-leaf-damage .av-leaf-output { margin: .8rem 0 .2rem; font-weight: 650; }
+</style>
+<script id="av-leaf-damage-v1">
+(() => {
+    let panel, image, grid, output, objectUrl, photoInput;
+    const marks = new Map();
+
+    function releasePhoto() {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = null;
+        if (image) image.removeAttribute("src");
+    }
+
+    function measurement() {
+        const total = marks.size;
+        const affected = [...marks.values()].filter(mark => mark === "affected").length;
+        const percent = total ? affected * 100 / total : 0;
+        let band = null;
+        if (total >= 25) {
+            band = affected === 0 ? "No damage marked"
+                : percent < 10 ? "Limited visible damage"
+                : percent < 25 ? "Moderate visible damage" : "Extensive visible damage";
+        }
+        return {total, affected, percent, band};
+    }
+
+    function refresh() {
+        const {total, affected, percent, band} = measurement();
+        output.textContent = band === null
+            ? `${affected} affected points out of ${total} marked leaf points. Mark at least 25 for an estimate.`
+            : `${band} · ${percent.toFixed(1)}% of marked leaf points affected (${affected}/${total}).`;
+    }
+
+    function clearMarks() {
+        marks.clear();
+        for (const point of grid.children) {
+            point.removeAttribute("data-mark");
+            point.dispatchEvent(new Event("av-reset"));
+        }
+        refresh();
+    }
+
+    function hide() {
+        if (!panel) return;
+        panel.hidden = true;
+        panel.open = false;
+        releasePhoto();
+        clearMarks();
+    }
+
+    function setup() {
+        const run = document.querySelector(".av-screening-submit") ||
+            [...document.querySelectorAll("button")].find(button =>
+                /^(Analyze photo|Analyze and show advice)$/.test(button.textContent.trim()));
+        photoInput = document.querySelector('input[type="file"]');
+        if (!run || !photoInput) return;
+
+        panel = document.createElement("details");
+        panel.className = "av-leaf-damage";
+        panel.hidden = true;
+        panel.innerHTML = `
+            <summary>Estimate visible damage on one leaf</summary>
+            <p>Use a photo of one leaf that fills most of the frame. Mark all dots that fall on the leaf as unaffected or affected.
+               Leave dots on the background blank. Mark across the whole leaf.</p>
+            <div class="av-leaf-toolbar" role="group" aria-label="Mark a leaf point">
+                <label><input type="radio" name="av-leaf-point-mark" value="unaffected" checked> Unaffected</label>
+                <label><input type="radio" name="av-leaf-point-mark" value="affected"> Affected</label>
+                <label><input type="radio" name="av-leaf-point-mark" value="clear"> Clear point</label>
+                <button type="button" data-reset>Reset marks</button>
+            </div>
+            <div class="av-leaf-frame">
+                <img alt="Selected leaf photo for manual visible damage measurement">
+                <div class="av-leaf-grid" role="group" aria-label="Photo marking points"></div>
+            </div>
+            <p class="av-leaf-output" role="status"></p>
+            <small>Human-assisted photo estimate. The prototype bands are descriptive.
+                Crop-specific disease severity and field-wide damage need separate assessment.</small>`;
+        image = panel.querySelector("img");
+        grid = panel.querySelector(".av-leaf-grid");
+        output = panel.querySelector(".av-leaf-output");
+        const side = 12;
+        grid.style.gridTemplateColumns = `repeat(${side}, minmax(0, 1fr))`;
+        grid.style.gridTemplateRows = `repeat(${side}, minmax(0, 1fr))`;
+        for (let index = 0; index < side * side; index += 1) {
+            const point = document.createElement("button");
+            point.type = "button";
+            point.className = "av-leaf-point";
+            const location = `Row ${Math.floor(index / side) + 1}, column ${index % side + 1}`;
+            const label = () => point.setAttribute("aria-label", `${location}: ${marks.get(index) || "unmarked"}`);
+            label();
+            point.addEventListener("click", () => {
+                const mode = panel.querySelector('input[name="av-leaf-point-mark"]:checked').value;
+                if (mode === "clear") {
+                    marks.delete(index);
+                    point.removeAttribute("data-mark");
+                } else {
+                    marks.set(index, mode);
+                    point.dataset.mark = mode;
+                }
+                label();
+                refresh();
+            });
+            point.addEventListener("av-reset", label);
+            grid.append(point);
+        }
+        panel.querySelector("[data-reset]").addEventListener("click", clearMarks);
+        image.addEventListener("error", hide);
+        run.after(panel);
+        run.addEventListener("click", hide);
+        document.addEventListener("change", event => {
+            if (event.target === photoInput || event.target.matches('input[name="av-screening-choice"]')) hide();
+        });
+    }
+
+    window.avShowLeafDamage = (pest, photo) => {
+        if (!panel) return;
+        hide();
+        const selected = photoInput.files?.[0];
+        if (pest || !photo || !selected || photo.name !== selected.name
+                || photo.size !== selected.size || photo.lastModified !== selected.lastModified) return;
+        objectUrl = URL.createObjectURL(photo);
+        image.src = objectUrl;
+        panel.hidden = false;
+    };
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
     else setup();

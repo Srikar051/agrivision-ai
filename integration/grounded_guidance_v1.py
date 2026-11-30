@@ -330,3 +330,95 @@ def _add_local_translation_drafts(records):
                 action["draft_languages"] = added
 
 _add_local_translation_drafts(RECORDS)
+
+
+# Additional sourced disease management plans.
+for _condition, _plan in {'Corn___Cercospora_leaf_spot Gray_leaf_spot': {'actions': [{'en': 'For the next season, plan a rotation out of maize. '
+                                                                   'The fungus can survive in maize residue, so '
+                                                                   'discuss residue management suited to your soil and '
+                                                                   'field.',
+                                                             'hi': 'अगले मौसम में मक्के की जगह दूसरी फसल की योजना '
+                                                                   'बनाएँ। कवक मक्के के अवशेषों में रह सकता है। अपनी '
+                                                                   'मिट्टी और खेत के अनुसार अवशेष प्रबंधन पर सलाह लें।',
+                                                             'id': 'maize_gray_spot_rotate',
+                                                             'te': 'తదుపరి సీజన్\u200cలో మొక్కజొన్నకు బదులుగా వేరే '
+                                                                   'పంటను వేయడానికి ప్రణాళిక చేయండి. శిలీంధ్రం '
+                                                                   'మొక్కజొన్న అవశేషాల్లో నిలిచి ఉండవచ్చు. మీ నేలకు '
+                                                                   'సరిపోయే అవశేషాల నిర్వహణ గురించి చర్చించండి.'},
+                                                            {'en': 'Ask your local seed supplier or agricultural '
+                                                                   'adviser about maize hybrids with gray leaf spot '
+                                                                   'resistance that suit your area.',
+                                                             'hi': 'अपने क्षेत्र के लिए उपयुक्त धूसर पत्ती धब्बा '
+                                                                   'प्रतिरोधी मक्का संकरों के बारे में स्थानीय बीज '
+                                                                   'विक्रेता या कृषि सलाहकार से पूछें।',
+                                                             'id': 'maize_gray_spot_variety',
+                                                             'te': 'మీ ప్రాంతానికి సరిపోయే బూడిద ఆకు మచ్చ నిరోధక '
+                                                                   'మొక్కజొన్న సంకర రకాల గురించి స్థానిక విత్తన '
+                                                                   'విక్రేతను లేదా వ్యవసాయ అధికారిని అడగండి.'}],
+                                                'source_context': 'Minnesota, United States',
+                                                'source_title': 'University of Minnesota Extension — Gray leaf spot on '
+                                                                'corn',
+                                                'source_url': 'https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn'},
+ 'Grape___Black_rot': {'actions': [{'en': 'Before new growth starts, remove shriveled affected berries and diseased '
+                                          'prunings from the vines and vineyard floor. Ask how to dispose of them '
+                                          'locally.',
+                                    'hi': 'नई वृद्धि शुरू होने से पहले बेलों और बाग की जमीन से सिकुड़े संक्रमित फल और '
+                                          'रोगग्रस्त कटी टहनियाँ हटाएँ। स्थानीय स्तर पर उनके निपटान का तरीका पूछें।',
+                                    'id': 'grape_black_rot_remove_mummies',
+                                    'te': 'కొత్త పెరుగుదల మొదలయ్యే ముందు తీగలపై, తోట నేలపై ఉన్న ముడుచుకున్న తెగులు '
+                                          'సోకిన పండ్లు, కత్తిరించిన సోకిన కొమ్మలను తొలగించండి. వాటిని స్థానికంగా ఎలా '
+                                          'పారవేయాలో తెలుసుకోండి.'},
+                                   {'en': 'If this plot has had black rot before, plan early-season prevention with '
+                                          'your local adviser. Ask about less susceptible varieties when replacing '
+                                          'vines.',
+                                    'hi': 'यदि इस बाग में पहले काला सड़न रोग हुआ हो, तो स्थानीय सलाहकार के साथ मौसम की '
+                                          'शुरुआत में रोकथाम की योजना बनाएँ। बेलें बदलते समय कम संवेदनशील किस्मों के '
+                                          'बारे में पूछें।',
+                                    'id': 'grape_black_rot_prevent',
+                                    'te': 'ఈ తోటలో గతంలో నల్ల కుళ్లు ఉంటే, సీజన్ ప్రారంభంలోనే నివారణ ప్రణాళికను '
+                                          'స్థానిక వ్యవసాయ అధికారితో రూపొందించండి. తీగలను మార్చేటప్పుడు తక్కువగా సోకే '
+                                          'రకాల గురించి అడగండి.'}],
+                       'source_context': 'Pennsylvania, United States',
+                       'source_title': 'Penn State Extension — Grape black rot',
+                       'source_url': 'https://extension.psu.edu/grape-disease-black-rot'},
+ 'Potato___Early_blight': {'actions': [{'en': 'Check the irrigation schedule and avoid giving more water than the crop '
+                                              'needs. Avoid injuring the tubers during field work.',
+                                        'hi': 'सिंचाई का समय देखें और फसल की जरूरत से ज्यादा पानी देने से बचें। खेत '
+                                              'में काम करते समय कंदों को चोट से बचाएँ।',
+                                        'id': 'potato_early_check_irrigation',
+                                        'te': 'నీరు పెట్టే సమయాలను పరిశీలించి, పంటకు అవసరమైన దానికంటే ఎక్కువ నీరు '
+                                              'ఇవ్వకండి. పొలంలో పని చేసేటప్పుడు దుంపలకు గాయాలు కాకుండా చూసుకోండి.'},
+                                       {'en': 'After harvest, remove affected crop debris and rotate to a crop outside '
+                                              'the potato family. Check the choice with your local agricultural '
+                                              'adviser.',
+                                        'hi': 'कटाई के बाद प्रभावित फसल के अवशेष हटाएँ और अगली बार आलू के परिवार से '
+                                              'अलग फसल लगाएँ। फसल का चुनाव स्थानीय कृषि सलाहकार से करें।',
+                                        'id': 'potato_early_rotation',
+                                        'te': 'కోత తర్వాత తెగులు సోకిన పంట అవశేషాలను తొలగించి, బంగాళాదుంప కుటుంబానికి '
+                                              'చెందని పంటతో మార్పిడి చేయండి. పంట ఎంపికను స్థానిక వ్యవసాయ అధికారితో '
+                                              'చర్చించండి.'}],
+                           'source_context': 'Minnesota, United States',
+                           'source_title': 'University of Minnesota Extension — Early blight in potato',
+                           'source_url': 'https://smfarm.cfans.umn.edu/pests-and-diseases/pests-crop-specific-information/potatoes'},
+ 'Squash___Powdery_mildew': {'actions': [{'en': 'Scout older leaves regularly and track whether new plants develop '
+                                                'patches. If the affected area grows, share the counts with your local '
+                                                'agricultural adviser.',
+                                          'hi': 'पुरानी पत्तियाँ नियमित रूप से देखें और लिखें कि नए पौधों पर धब्बे आ '
+                                                'रहे हैं या नहीं। प्रभावित क्षेत्र बढ़े तो पौधों की गिनती स्थानीय कृषि '
+                                                'सलाहकार को बताएँ।',
+                                          'id': 'squash_powdery_monitor',
+                                          'te': 'పాత ఆకులను క్రమం తప్పకుండా పరిశీలించి, ఇతర మొక్కల్లో కొత్త మచ్చలు '
+                                                'వస్తున్నాయో నమోదు చేయండి. ప్రభావిత ప్రాంతం పెరిగితే మొక్కల లెక్కను '
+                                                'స్థానిక వ్యవసాయ అధికారికి తెలియజేయండి.'},
+                                         {'en': 'For the next planting, choose a locally suitable resistant variety '
+                                                'and leave the recommended spacing between plants to improve air '
+                                                'movement.',
+                                          'hi': 'अगली बुवाई के लिए स्थानीय परिस्थितियों के अनुकूल प्रतिरोधी किस्म '
+                                                'चुनें। हवा के आवागमन के लिए पौधों के बीच सुझाई गई दूरी रखें।',
+                                          'id': 'squash_powdery_prevent',
+                                          'te': 'తదుపరి నాటుకు స్థానికంగా సరిపోయే నిరోధక రకాన్ని ఎంచుకోండి. గాలి ఆడేలా '
+                                                'మొక్కల మధ్య సూచించిన దూరం ఉంచండి.'}],
+                             'source_context': 'Minnesota, United States',
+                             'source_title': 'University of Minnesota Extension — Powdery mildew of cucurbits',
+                             'source_url': 'https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits'}}.items():
+    RECORDS.setdefault(_condition, _plan)

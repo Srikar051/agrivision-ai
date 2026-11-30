@@ -1,0 +1,1120 @@
+{
+  "architecture": "x86_64",
+  "network": {
+    "separate_namespace": true,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": 0
+  },
+  "scope": "Selected route demonstrations. See the separate audit for accuracy metrics.",
+  "pest": {
+    "filename_ordinal_minus_xml_id_counts": {
+      "0": 1205,
+      "1": 2591
+    },
+    "test_classes_with_consistent_one_based_filename_numbering": 65,
+    "old_demo": {
+      "in_official_test_split": false,
+      "expected_xml_ids": [
+        4
+      ],
+      "expected_names": [
+        null
+      ],
+      "predicted_ids": [
+        4
+      ],
+      "guided_condition": "Rice___Yellow_stem_borer",
+      "yellow_borer_label_matches_annotation": false
+    },
+    "selected_ids": [
+      4,
+      31,
+      44,
+      62,
+      74,
+      88,
+      101
+    ],
+    "ground_truth_matched_examples": {
+      "31": {
+        "annotated_id": 31,
+        "dataset_name": "penthaleus major",
+        "image": "IP032000009.jpg",
+        "guided_condition": null
+      },
+      "44": {
+        "annotated_id": 44,
+        "dataset_name": "alfalfa weevil",
+        "image": "IP045000009.jpg",
+        "guided_condition": null
+      },
+      "62": {
+        "annotated_id": 62,
+        "dataset_name": "oides decempunctata",
+        "image": "IP063000019.jpg",
+        "guided_condition": null
+      },
+      "74": {
+        "annotated_id": 74,
+        "dataset_name": "Panonchus citri McGregor",
+        "image": "IP075000003.jpg",
+        "guided_condition": null
+      },
+      "88": {
+        "annotated_id": 88,
+        "dataset_name": "Phyllocnistis citrella Stainton",
+        "image": "IP089000078.jpg",
+        "guided_condition": null
+      },
+      "101": {
+        "annotated_id": 101,
+        "dataset_name": "Cicadellidae",
+        "image": "IP102000027.jpg",
+        "guided_condition": null
+      }
+    }
+  },
+  "disease": {
+    "ground_truth_matched_examples": {
+      "apple": {
+        "image": "plantseg/images/test/apple_black_rot_143.jpg",
+        "label": "Apple___Black_rot",
+        "unreviewed_treatment_withheld": true
+      },
+      "bell pepper": {
+        "image": "plantseg/images/test/bell_pepper_bacterial_spot_Bing_0002.jpg",
+        "label": "Pepper,_bell___Bacterial_spot",
+        "unreviewed_treatment_withheld": true
+      },
+      "cherry": {
+        "image": "plantseg/images/test/cherry_powdery_mildew_65.jpg",
+        "label": "Cherry___Powdery_mildew",
+        "unreviewed_treatment_withheld": true
+      },
+      "corn": {
+        "image": "plantseg/images/test/corn_gray_leaf_spot_42.jpg",
+        "label": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+        "unreviewed_treatment_withheld": true
+      },
+      "grape": {
+        "image": "plantseg/images/test/grape_black_rot_12.jpg",
+        "label": "Grape___Black_rot",
+        "unreviewed_treatment_withheld": true
+      },
+      "potato": {
+        "image": "plantseg/images/test/potato_early_blight_59.jpg",
+        "label": "Potato___Early_blight",
+        "unreviewed_treatment_withheld": true
+      },
+      "squash": {
+        "image": "plantseg/images/test/squash_powdery_mildew_114.jpg",
+        "label": "Squash___Powdery_mildew",
+        "unreviewed_treatment_withheld": true
+      },
+      "strawberry": {
+        "image": "plantseg/images/test/strawberry_leaf_scorch_google_0037.jpg",
+        "label": "Strawberry___Leaf_scorch",
+        "unreviewed_treatment_withheld": true
+      },
+      "tomato": {
+        "image": "plantseg/images/test/tomato_early_blight_136.jpg",
+        "label": "Tomato___Early_blight",
+        "unreviewed_treatment_withheld": true
+      }
+    },
+    "crops_without_a_route_example": []
+  },
+  "localized_catalog": {
+    "Apple___Apple_scab": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "bn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503"
+        ]
+      },
+      "kok": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sa": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sat": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sd": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      }
+    },
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "bn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kok": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sat": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sd": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      }
+    },
+    "Grape___Black_rot": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "bn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kok": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sat": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sd": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      }
+    },
+    "Potato___Early_blight": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "bn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kok": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sat": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sd": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      }
+    },
+    "Rice___Yellow_stem_borer": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "bn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503"
+        ]
+      },
+      "kok": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503"
+        ]
+      },
+      "ne": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "sa": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sat": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sd": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      }
+    },
+    "Squash___Powdery_mildew": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "bn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "kok": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sa": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sat": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "sd": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": false,
+        "local_audio": null,
+        "audio_failures": []
+      }
+    },
+    "Tomato___Early_blight": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "bn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503"
+        ]
+      },
+      "kok": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sa": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sat": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sd": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      }
+    },
+    "Tomato___Late_blight": {
+      "en": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "hi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "te": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "bn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "gu": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "kn": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ml": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mr": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "pa": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ta": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "as": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "brx": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "doi": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ks": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "kok": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mai": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "mni": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ne": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "or": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sa": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sat": {
+        "localized_text": true,
+        "local_audio": false,
+        "audio_failures": [
+          "HTTP 503",
+          "HTTP 503"
+        ]
+      },
+      "sd": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      },
+      "ur": {
+        "localized_text": true,
+        "local_audio": true,
+        "audio_failures": []
+      }
+    }
+  }
+}
