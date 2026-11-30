@@ -1,0 +1,27 @@
+{
+  "model": "YOLOv8n IP102 experimental baseline",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output_shape": [
+    1,
+    106,
+    8400
+  ],
+  "class_slots": 102,
+  "observed_training_classes": 97,
+  "class_names_verified": false,
+  "field_validated": false,
+  "arm_execution_verified": false,
+  "farmer_advisory_authorized": false,
+  "requirements_status": "Version ranges; resolve and verify on target",
+  "files_sha256": {
+    "model.onnx": "f00f73e742d2c2c22b3e81a74f10122e554cae05b172b28ccf44a31e529603ad",
+    "pest_onnx_runtime_v1.py": "d32d455f4cb204e295a2993ebcb77984db0ee5bd029de64aba01d982aafadfd8",
+    "predict.py": "c23fc502d553b33be38f9afaa6efb961278e57dde8b159b38e0cf98c4e0e5654",
+    "requirements.txt": "eaf81667d87c33a4a17bb4bdb7e38d66e9cc56e8ad3999c6fa4932f1ca5ecc98"
+  }
+}
